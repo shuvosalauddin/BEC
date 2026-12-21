@@ -1,0 +1,34 @@
+Imaginary time propagation 2d,   OPTION = 2, NUM_THREADS = 10
+ 
+Number of Atoms N = 10000, Unit of length AHO = 0.00000100 m
+Scattering length a = 3.769458*a0
+Nonlinearity G_3D = 25.066283, G_2D = 100.000000
+Parameters of trap: GAMMA = 1.00, NU = 1.00
+Parameters of rotation: ANG VEL = 0.8000
+Axial trap parameter = .10
+ 
+Space step: NX = 257, NY = 257
+            DX = 0.050000, DY = 0.050000
+Time step:  NSTP = 1, NPAS = 2000000, NRUN = 1
+            DT = 0.000250
+ 
+            -----------------------------------------------------
+              Iter     Norm       Chem       Ener/N      <rho>
+            -----------------------------------------------------
+Initial:              1.0000   357.29370   357.29370    1.41421
+NSTP iter.:           0.6868   344.08389   339.79211    1.42259
+NPAS iter.:     1     0.9978     4.35547     3.19501    2.58182
+NPAS iter.:     2     0.9978     4.35150     3.19279    2.58365
+NPAS iter.:     3     0.9978     4.35113     3.19151    2.58391
+NPAS iter.:     4     0.9978     4.35094     3.19097    2.58404
+NPAS iter.:     5     0.9978     4.35084     3.19070    2.58411
+NPAS iter.:     6     0.9978     4.35078     3.19055    2.58415
+NPAS iter.:     7     0.9978     4.35076     3.19048    2.58417
+NPAS iter.:     8     0.9978     4.35074     3.19044    2.58418
+NPAS iter.:     9     0.9978     4.35073     3.19042    2.58418
+NPAS iter.:    10     0.9978     4.35073     3.19041    2.58419
+NRUN iter.:           0.9978     4.35073     3.19041    2.58419
+            -----------------------------------------------------
+ 
+ Clock Time:    1522 seconds
+   CPU Time:   14972 seconds

@@ -1,0 +1,31 @@
+Real time propagation 3d,   OPTION = 2, NUM_THREADS = 4
+ 
+Number of Atoms N = 10000, Unit of length AHO = 0.00000100 m
+Scattering length a = 3.769458*a0
+Nonlinearity G_3D = 25.066283, G_2D = 100.000000
+Parameters of trap: GAMMA = 1.00, NU = 1.00, LAMBDA = 100.00
+Parameters of rotation: ANG VEL = 0.8000
+ 
+Space step: NX = 257, NY = 257, NZ = 33
+            DX = 0.050000, DY = 0.050000, DZ = 0.025000
+Time step:  NSTP = 0, NPAS = 500000, NRUN = 1
+            DT = 0.000100
+ 
+            -----------------------------------------------------
+              Iter     Norm       Chem       Ener/N      <rho>
+            -----------------------------------------------------
+NPAS iter.:     1     1.0000    54.34906    53.19349    2.58151
+NPAS iter.:     2     1.0000    54.36001    53.18947    2.58275
+NPAS iter.:     3     1.0000    54.32378    53.16984    2.58321
+NPAS iter.:     4     1.0000    54.32953    53.18220    2.58233
+NPAS iter.:     5     1.0000    54.36675    53.19693    2.58111
+NPAS iter.:     6     1.0000    54.34754    53.17867    2.58101
+NPAS iter.:     7     1.0000    54.32179    53.17262    2.58216
+NPAS iter.:     8     1.0000    54.35289    53.19461    2.58316
+NPAS iter.:     9     1.0000    54.36593    53.19165    2.58288
+NPAS iter.:    10     1.0000    54.33114    53.17225    2.58167
+NRUN iter.:           1.0000    54.33187    53.17248    2.58167
+            -----------------------------------------------------
+ 
+ Clock Time:    25739 seconds
+   CPU Time:   102052 seconds
