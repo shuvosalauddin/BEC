@@ -35,6 +35,7 @@ parser.add_argument('--beta', type=float, default=100, help='Interaction strengt
 parser.add_argument('--inter', type=float, default=6, help='Domain interval [-inter, inter]')
 parser.add_argument('--nx', type=int, default=64, help='Sampling resolution')
 parser.add_argument('--omega', type=float, default=0.9, help='Rotational frequency omega')
+parser.add_argument('--gamma-y', type=float, default=1.0, help='Trap anisotropy gamma_y')
 parser.add_argument('--steps', type=int, default=5001, help='Number of training steps')
 
 # --- Stage-0 additions ---
@@ -91,8 +92,8 @@ def get_gradients(f, x):
 
 
 def V(X):
-    """External harmonic potential V(x,y) = 0.5 * (x^2 + y^2)."""
-    return 0.5 * (X[:, 0] ** 2 + X[:, 1] ** 2)
+    """External harmonic potential V(x,y) = 0.5 * (x^2 + (gamma_y y)^2)."""
+    return 0.5 * (X[:, 0] ** 2 + (args.gamma_y * X[:, 1]) ** 2)
 
 
 # --- Model Architecture ---

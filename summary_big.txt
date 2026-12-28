@@ -1,0 +1,44 @@
+Success = within 0.1% of the reference energy.
+
+=== Omega = 0.68 ===
+Ansatz (lowest energy over scanned N): 6/6 within 0.1%, 6/6 within 0.5%   training steps per seed: 8004, time per seed: 785 s
+   seed 151: chosen N=3, gap 0.002%, 3 vortices
+   seed 152: chosen N=3, gap 0.001%, 3 vortices
+   seed 153: chosen N=3, gap 0.001%, 3 vortices
+   seed 154: chosen N=3, gap 0.002%, 3 vortices
+   seed 155: chosen N=3, gap 0.001%, 3 vortices
+   seed 156: chosen N=3, gap 0.001%, 3 vortices
+VRA (warm start): 5/6 within 0.1%, 6/6 within 0.5%   training steps per try: 15003, run time: 133 s  (counts [3, 3, 3, 3, 3, 4])
+   best of k tries (estimated from the single-try rate): k=1: 83%, k=2: 97%, k=3: 100%, k=5: 100%
+Free network + VRA, random start: 3/6 within 0.1%, 3/6 within 0.5%   training steps per try: 5001, run time: 152 s  (counts [2, 2, 2, 3, 3, 3])
+   best of k tries (estimated from the single-try rate): k=1: 50%, k=2: 75%, k=3: 88%, k=5: 97%
+
+=== Omega = 0.80 ===
+Ansatz (lowest energy over scanned N): 6/6 within 0.1%, 6/6 within 0.5%   training steps per seed: 14007, time per seed: 1471 s
+   seed 151: chosen N=8, gap 0.006%, 7 vortices
+   seed 152: chosen N=7, gap 0.004%, 7 vortices
+   seed 153: chosen N=7, gap 0.004%, 7 vortices
+   seed 154: chosen N=7, gap 0.007%, 7 vortices
+   seed 155: chosen N=7, gap 0.006%, 7 vortices
+   seed 156: chosen N=7, gap 0.005%, 7 vortices
+VRA (warm start): 2/6 within 0.1%, 6/6 within 0.5%   training steps per try: 15003, run time: 135 s  (counts [5, 5, 6, 6, 7, 7])
+   best of k tries (estimated from the single-try rate): k=1: 33%, k=2: 56%, k=3: 70%, k=5: 87%
+
+=== Omega = 0.85 ===
+Ansatz (lowest energy over scanned N): 3/3 within 0.1%, 3/3 within 0.5%   training steps per seed: 21007, time per seed: 2339 s
+   seed 151: chosen N=8, gap 0.005%, 8 vortices
+   seed 152: chosen N=8, gap 0.006%, 8 vortices
+   seed 153: chosen N=9, gap 0.006%, 8 vortices
+VRA (warm start): 2/3 within 0.1%, 3/3 within 0.5%   training steps per try: 15003, run time: 130 s  (counts [7, 8, 8])
+   best of k tries (estimated from the single-try rate): k=1: 67%, k=2: 89%, k=3: 96%, k=5: 100%
+Free network + VRA, random start: 0/3 within 0.1%, 3/3 within 0.5%   training steps per try: 5001, run time: 139 s  (counts [7, 7, 7])
+   best of k tries (estimated from the single-try rate): k=1: 0%, k=2: 0%, k=3: 0%, k=5: 0%
+
+=== Omega = 0.90 ===
+Ansatz (lowest energy over scanned N): 3/3 within 0.1%, 3/3 within 0.5%   training steps per seed: 30010, time per seed: 4477 s
+   seed 151: chosen N=12, gap 0.038%, 12 vortices
+   seed 152: chosen N=12, gap 0.026%, 12 vortices
+   seed 153: chosen N=12, gap 0.027%, 12 vortices
+VRA (warm start): 0/3 within 0.1%, 1/3 within 0.5%   training steps per try: 15003, run time: 133 s  (counts [11, 12, 13])
+   best of k tries (estimated from the single-try rate): k=1: 0%, k=2: 0%, k=3: 0%, k=5: 0%
+

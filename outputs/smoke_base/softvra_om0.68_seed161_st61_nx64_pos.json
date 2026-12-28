@@ -1,0 +1,1 @@
+{"method": "softvra", "omega": 0.68, "seed": 161, "N": null, "energy": 4.001576857718581, "gap_percent": 11.74902941009335, "n_vortices": 0, "centers": [], "seconds": 7.074805498123169, "steps": 61, "beta": 100.0, "gamma_y": 1.0, "pt": "outputs\\smoke_base\\softvra_om0.68_seed161_st61_nx64_pos.pt"}

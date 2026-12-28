@@ -23,8 +23,8 @@ import torch
 import torch.nn as nn
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-REF = {0.66: 3.62760, 0.68: 3.58086, 0.70: 3.52852, 0.80: 3.19037, 0.90: 2.64849}
-DEFAULT_N = {0.66: [2, 3, 4], 0.68: [3, 4], 0.70: [3, 4, 5], 0.80: [6, 7, 8], 0.90: [11, 12, 13]}
+REF = {0.66: 3.62760, 0.68: 3.58086, 0.70: 3.52852, 0.80: 3.19037, 0.85: 2.95568, 0.90: 2.64849}
+DEFAULT_N = {0.66: [2, 3, 4], 0.68: [3, 4], 0.70: [3, 4, 5], 0.80: [6, 7, 8], 0.85: [7, 8, 9], 0.90: [11, 12, 13]}
 BETA, L = 100.0, 6.0
 
 
@@ -260,12 +260,37 @@ def run(method, omega, seed, n_vortex, a, device, out):
     return result
 
 
+def auto_scan(omega, seed, a, device):
+    """Blind choice of N: no reference, no knowledge of the answer.
+    Start from a quarter of the Feynman estimate of the vortex number."""
+    r2 = 2 * np.sqrt(BETA / (np.pi * (1 - omega ** 2)))       # Thomas-Fermi radius squared
+    n = max(1, int(0.25 * omega * r2))
+    tries, best, bad = [], None, 0
+    while n <= a.n_max and bad < 2:
+        r = run('vortex', omega, seed, n, a, device, a.out_dir)
+        if r is None:
+            break
+        tries.append(r)
+        if best is not None and (best - r['energy']) / abs(best) * 100 < a.tol:
+            bad += 1
+        else:
+            bad = 0
+        best = r['energy'] if best is None else min(best, r['energy'])
+        n += 1
+    return tries
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument('--omegas', type=float, nargs='+', default=[0.80], choices=list(REF))
     p.add_argument('--seeds', type=int, nargs='+', default=list(range(111, 131)))
     p.add_argument('--methods', nargs='+', default=['vortex', 'vra'], choices=['vortex', 'vra', 'control', 'controlvra'])
     p.add_argument('--N', type=int, nargs='+', help='vortex numbers to try (default depends on omega)')
+    p.add_argument('--auto', action='store_true',
+                   help='choose N without the reference: start low, add one core at a time, '
+                        'stop when two additions in a row do not lower the energy')
+    p.add_argument('--tol', type=float, default=0.03, help='--auto: smallest useful energy drop, in percent')
+    p.add_argument('--n-max', type=int, default=16, help='--auto: largest N tried')
     p.add_argument('--nx', type=int, default=64)
     p.add_argument('--steps', type=int, default=5001)
     p.add_argument('--pos-lr', type=float, default=0.02, help='learning rate of vortex positions')
@@ -283,8 +308,11 @@ def main():
     for omega in a.omegas:
         for seed in a.seeds:
             for method in a.methods:
-                ns = (a.N or DEFAULT_N[omega]) if method == 'vortex' else [None]
-                tries = [run(method, omega, seed, n, a, device, a.out_dir) for n in ns]
+                if method == 'vortex' and a.auto:
+                    tries = auto_scan(omega, seed, a, device)
+                else:
+                    ns = (a.N or DEFAULT_N[omega]) if method == 'vortex' else [None]
+                    tries = [run(method, omega, seed, n, a, device, a.out_dir) for n in ns]
                 tries = [t for t in tries if t]
                 if not tries:
                     continue

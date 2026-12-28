@@ -1,0 +1,52 @@
+==============================================================================
+PART A: FIXED BASELINES, COMPUTE-MATCHED VRA, AND PRECISION
+==============================================================================
+
+Omega = 0.68:
+  Kong released (fixed)                  0/1 (0%, 95% CI 0-98%)           mean time   69.8 s
+
+Omega = 0.80:
+  Ansatz (cheap scan + f64 polish)       9/10 (90%, 95% CI 55-100%)       mean time  251.2 s
+  VRA (single try)                       4/15 (27%, 95% CI 8-55%)         mean time   38.9 s
+  Soft winding (calibrated)              0/10 (0%, 95% CI 0-31%)          mean time 2148.2 s
+  Kong released (fixed)                  0/1 (0%, 95% CI 0-98%)           mean time   68.0 s
+  VRA (compute-matched best-of-6)        2/2 (100%, 95% CI 16-100%)       budget ~ 233.2 s
+
+Omega = 0.85:
+  Kong released (fixed)                  1/1 (100%, 95% CI 2-100%)        mean time   68.2 s
+
+Omega = 0.90:
+  Ansatz (cheap scan + f64 polish)       6/10 (60%, 95% CI 26-88%)        mean time  415.9 s
+  VRA (single try)                       0/15 (0%, 95% CI 0-22%)          mean time   39.0 s
+  Soft winding (calibrated)              0/10 (0%, 95% CI 0-31%)          mean time   82.2 s
+  Kong released (fixed)                  0/1 (0%, 95% CI 0-98%)           mean time   68.1 s
+  VRA (compute-matched best-of-11)       0/1 (0%, 95% CI 0-98%)           budget ~ 429.2 s
+  beta=200 (f64 polish)                  5/6 (83%, 95% CI 36-100%)        median gap 0.0419%
+  gamma_y=2.0 (with mu)                  0/6 (0%, 95% CI 0-46%)           median gap 4.6429%
+  gamma_y=2.0 (no mu)                    0/6 (0%, 95% CI 0-46%)           median gap 4.6002%
+
+==============================================================================
+OPTION 1: AMORTIZED PARAMETRIC SOLVER psi(x, y; Omega)
+==============================================================================
+  param_free     : 4/55 (7%, 95% CI 2-18%)          median gap 1.139%  train 116 s  eval/Omega 5.4 ms
+  param_vortex   : 39/55 (71%, 95% CI 57-82%)       median gap 0.027%  train 793 s  eval/Omega 9.1 ms
+
+==============================================================================
+OPTION 2: INVERSE PHASE & PARAMETER RECOVERY FROM NOISY |psi|^2
+==============================================================================
+  Omega=0.80 control   : count 0/5  median psi_L2=1.404  omega_err=0.142  beta_rel_err=143.9%
+  Omega=0.80 soft      : count 0/5  median psi_L2=0.918  omega_err=0.138  beta_rel_err=172.2%
+  Omega=0.80 vortex    : count 3/5  median psi_L2=1.227  omega_err=0.015  beta_rel_err=11.1%
+  Omega=0.90 control   : count 0/5  median psi_L2=1.316  omega_err=0.568  beta_rel_err=428.9%
+  Omega=0.90 soft      : count 0/5  median psi_L2=1.277  omega_err=0.658  beta_rel_err=435.6%
+  Omega=0.90 vortex    : count 3/5  median psi_L2=1.124  omega_err=0.021  beta_rel_err=25.8%
+
+==============================================================================
+OPTION 3: HARD REGIMES + HYBRID VortexNet -> CG POLISH
+==============================================================================
+  om=0.85 b=100 g=2 l4=0 s=161: CG 75% (1124 iters, 3.5s/start) | NN gap=4.472% -> Hybrid gap=0.0000% (477 CG iters, 1.5s)
+  om=0.85 b=100 g=2 l4=0 s=162: CG 75% (1124 iters, 3.5s/start) | NN gap=4.586% -> Hybrid gap=0.0000% (521 CG iters, 1.6s)
+  om=0.85 b=100 g=2 l4=0 s=163: CG 75% (1124 iters, 3.5s/start) | NN gap=4.496% -> Hybrid gap=0.0000% (522 CG iters, 1.6s)
+  om=1.05 b=200 g=1 l4=0.05 s=161: CG 38% (3281 iters, 10.3s/start) | NN gap=0.050% -> Hybrid gap=0.0000% (911 CG iters, 2.9s)
+  om=1.05 b=200 g=1 l4=0.05 s=162: CG 38% (3281 iters, 10.2s/start) | NN gap=0.023% -> Hybrid gap=0.0000% (745 CG iters, 2.3s)
+  om=1.05 b=200 g=1 l4=0.05 s=163: CG 38% (3281 iters, 10.3s/start) | NN gap=0.027% -> Hybrid gap=0.0000% (740 CG iters, 2.3s)

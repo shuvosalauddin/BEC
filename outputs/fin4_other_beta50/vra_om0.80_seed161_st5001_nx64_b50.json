@@ -1,0 +1,1 @@
+{"method": "vra", "omega": 0.8, "seed": 161, "N": null, "energy": 2.4960860284765403, "gap_percent": 0.012231630218874717, "n_vortices": 4, "centers": [[-0.328, -1.547, 1], [1.453, -0.234, 1], [-1.453, 0.328, 1], [0.328, 1.547, 1]], "seconds": 133.727392911911, "steps": 5001, "beta": 50.0, "gamma_y": 1.0, "pt": "outputs\\fin4_other_beta50\\vra_om0.80_seed161_st5001_nx64_b50.pt"}

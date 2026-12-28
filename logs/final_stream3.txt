@@ -1,0 +1,398 @@
+b100_g1_o0.68: E=3.58086 N=3 starts=24 classical success/start=0.42 11.9 s/start
+b100_g1_o0.80: E=3.19037 N=7 starts=24 classical success/start=0.62 19.2 s/start
+b100_g1_o0.85: E=2.95568 N=8 starts=24 classical success/start=0.42 31.6 s/start
+b100_g1_o0.90: E=2.64849 N=12 starts=24 classical success/start=1.00 89.8 s/start
+b200_g1_o0.80: E=4.17304 N=11 starts=24 classical success/start=1.00 99.4 s/start
+b100_g1.2_o0.80: E=3.70267 N=4 starts=24 classical success/start=0.58 52.6 s/start
+b50_g1_o0.80: E=2.49578 N=4 starts=24 classical success/start=0.75 35.4 s/start
+Device: cuda
+
+[vortex_om0.80_seed161_N2_st2001_nx64_sf_rs_b50]
+    step     0  loss 2.84079
+    step  1000  loss 2.53463
+    step  2000  loss 2.53185
+  energy 2.53172  gap 1.440%  vortices 2  215 s
+
+[vortex_om0.80_seed161_N3_st2001_nx64_sf_rs_b50]
+    step     0  loss 2.74615
+    step  1000  loss 2.49857
+    step  2000  loss 2.49851
+  energy 2.49850  gap 0.109%  vortices 3  247 s
+
+[vortex_om0.80_seed161_N4_st2001_nx64_sf_rs_b50]
+    step     0  loss 2.77205
+    step 400: moved 1 core(s) back inside the cloud (edge radius 3.6)
+    step  1000  loss 2.49592
+    step  2000  loss 2.49583
+  energy 2.49583  gap 0.002%  vortices 4  256 s
+
+[vortex_om0.80_seed161_N5_st2001_nx64_sf_rs_b50]
+    step     0  loss 2.76829
+    step 200: moved 1 core(s) back inside the cloud (edge radius 3.6)
+    step 400: moved 1 core(s) back inside the cloud (edge radius 3.7)
+    step  1000  loss 2.49594
+    step  2000  loss 2.49584
+  energy 2.49584  gap 0.002%  vortices 4  290 s
+
+[vortex_om0.80_seed161_N6_st2001_nx64_sf_rs_b50]
+    step     0  loss 2.89619
+    step 200: moved 1 core(s) back inside the cloud (edge radius 3.6)
+    step 400: moved 2 core(s) back inside the cloud (edge radius 3.7)
+    step  1000  loss 2.49621
+    step  2000  loss 2.49587
+  energy 2.49587  gap 0.004%  vortices 4  304 s
+
+Omega=0.80  vortex within 0.1%: 1/1  within 0.5%: 1/1  median gap 0.002%  mean time 1312 s
+Device: cuda
+
+[vortex_om0.80_seed162_N2_st2001_nx64_sf_rs_b50]
+    step     0  loss 2.84401
+    step  1000  loss 2.53326
+    step  2000  loss 2.53180
+  energy 2.53165  gap 1.437%  vortices 2  226 s
+
+[vortex_om0.80_seed162_N3_st2001_nx64_sf_rs_b50]
+    step     0  loss 2.75250
+    step  1000  loss 2.49853
+    step  2000  loss 2.49853
+  energy 2.49867  gap 0.116%  vortices 3  244 s
+
+[vortex_om0.80_seed162_N4_st2001_nx64_sf_rs_b50]
+    step     0  loss 2.77522
+    step  1000  loss 2.49588
+    step  2000  loss 2.49582
+  energy 2.49582  gap 0.002%  vortices 4  271 s
+
+[vortex_om0.80_seed162_N5_st2001_nx64_sf_rs_b50]
+    step     0  loss 2.77941
+    step 200: moved 1 core(s) back inside the cloud (edge radius 3.6)
+    step 400: moved 1 core(s) back inside the cloud (edge radius 3.7)
+    step  1000  loss 2.49626
+    step  2000  loss 2.49585
+  energy 2.49585  gap 0.003%  vortices 4  291 s
+
+[vortex_om0.80_seed162_N6_st2001_nx64_sf_rs_b50]
+    step     0  loss 2.91402
+    step 200: moved 2 core(s) back inside the cloud (edge radius 3.7)
+    step 400: moved 2 core(s) back inside the cloud (edge radius 3.7)
+    step 600: moved 1 core(s) back inside the cloud (edge radius 3.9)
+    step  1000  loss 2.49611
+    step  2000  loss 2.49585
+  energy 2.49585  gap 0.003%  vortices 4  341 s
+
+Omega=0.80  vortex within 0.1%: 1/1  within 0.5%: 1/1  median gap 0.002%  mean time 1372 s
+Device: cuda
+
+[vortex_om0.80_seed163_N2_st2001_nx64_sf_rs_b50]
+    step     0  loss 2.83868
+    step  1000  loss 2.53350
+    step  2000  loss 2.53141
+  energy 2.53147  gap 1.430%  vortices 2  229 s
+
+[vortex_om0.80_seed163_N3_st2001_nx64_sf_rs_b50]
+    step     0  loss 2.74489
+    step  1000  loss 2.49851
+    step  2000  loss 2.49844
+  energy 2.49844  gap 0.107%  vortices 3  227 s
+
+[vortex_om0.80_seed163_N4_st2001_nx64_sf_rs_b50]
+    step     0  loss 2.76182
+    step  1000  loss 2.49588
+    step  2000  loss 2.49582
+  energy 2.49582  gap 0.002%  vortices 4  245 s
+
+[vortex_om0.80_seed163_N5_st2001_nx64_sf_rs_b50]
+    step     0  loss 2.77103
+    step 200: moved 1 core(s) back inside the cloud (edge radius 3.6)
+    step 400: moved 1 core(s) back inside the cloud (edge radius 3.6)
+    step  1000  loss 2.49600
+    step  2000  loss 2.49584
+  energy 2.49584  gap 0.002%  vortices 4  290 s
+
+[vortex_om0.80_seed163_N6_st2001_nx64_sf_rs_b50]
+    step     0  loss 2.89447
+    step 200: moved 2 core(s) back inside the cloud (edge radius 3.7)
+    step 400: moved 1 core(s) back inside the cloud (edge radius 3.9)
+    step 600: moved 2 core(s) back inside the cloud (edge radius 3.7)
+    step  1000  loss 2.49669
+    step  2000  loss 2.49587
+  energy 2.49587  gap 0.004%  vortices 4  299 s
+
+Omega=0.80  vortex within 0.1%: 1/1  within 0.5%: 1/1  median gap 0.002%  mean time 1289 s
+Device: cuda
+
+[vortex_om0.80_seed161_N5_st2001_nx64_sf_rs_b200]
+    step     0  loss 6.34262
+    step  1000  loss 4.30945
+    step  2000  loss 4.29151
+  energy 4.29652  gap 2.959%  vortices 5  293 s
+
+[vortex_om0.80_seed161_N6_st2001_nx64_sf_rs_b200]
+    step     0  loss 6.33268
+    step  1000  loss 4.25507
+    step  2000  loss 4.25282
+  energy 4.25425  gap 1.946%  vortices 6  310 s
+
+[vortex_om0.80_seed161_N7_st2001_nx64_sf_rs_b200]
+    step     0  loss 6.32752
+    step  1000  loss 4.21434
+    step  2000  loss 4.21168
+  energy 4.21188  gap 0.931%  vortices 7  337 s
+
+[vortex_om0.80_seed161_N8_st2001_nx64_sf_rs_b200]
+    step     0  loss 6.28209
+    step  1000  loss 4.18918
+    step  2000  loss 4.18876
+  energy 4.18894  gap 0.381%  vortices 8  370 s
+
+[vortex_om0.80_seed161_N9_st2001_nx64_sf_rs_b200]
+    step     0  loss 6.33511
+    step  1000  loss 4.18328
+    step  2000  loss 4.18225
+  energy 4.18370  gap 0.255%  vortices 9  391 s
+
+[vortex_om0.80_seed161_N10_st2001_nx64_sf_rs_b200]
+    step     0  loss 6.35954
+    step  1000  loss 4.17531
+    step  2000  loss 4.17443
+  energy 4.17515  gap 0.051%  vortices 10  427 s
+
+[vortex_om0.80_seed161_N11_st2001_nx64_sf_rs_b200]
+    step     0  loss 6.43753
+    step  1000  loss 4.17373
+    step  2000  loss 4.17331
+  energy 4.17485  gap 0.043%  vortices 11  450 s
+
+[vortex_om0.80_seed161_N12_st2001_nx64_sf_rs_b200]
+    step     0  loss 6.57022
+    step 400: moved 1 core(s) back inside the cloud (edge radius 5.2)
+    step  1000  loss 4.17414
+    step  2000  loss 4.17555
+  energy 4.17625  gap 0.077%  vortices 11  481 s
+
+Omega=0.80  vortex within 0.1%: 1/1  within 0.5%: 1/1  median gap 0.043%  mean time 3059 s
+Device: cuda
+
+[vortex_om0.80_seed162_N5_st2001_nx64_sf_rs_b200]
+    step     0  loss 6.38440
+    step  1000  loss 4.31505
+    step  2000  loss 4.30395
+  energy 4.30576  gap 3.180%  vortices 5  301 s
+
+[vortex_om0.80_seed162_N6_st2001_nx64_sf_rs_b200]
+    step     0  loss 6.36281
+    step  1000  loss 4.25649
+    step  2000  loss 4.25934
+  energy 4.25811  gap 2.039%  vortices 6  309 s
+
+[vortex_om0.80_seed162_N7_st2001_nx64_sf_rs_b200]
+    step     0  loss 6.35364
+    step  1000  loss 4.21372
+    step  2000  loss 4.21199
+  energy 4.21222  gap 0.939%  vortices 7  318 s
+
+[vortex_om0.80_seed162_N8_st2001_nx64_sf_rs_b200]
+    step     0  loss 6.30942
+    step  1000  loss 4.19001
+    step  2000  loss 4.19001
+  energy 4.18974  gap 0.400%  vortices 8  218 s
+
+[vortex_om0.80_seed162_N9_st2001_nx64_sf_rs_b200]
+    step     0  loss 6.35402
+    step  1000  loss 4.18585
+    step  2000  loss 4.18221
+  energy 4.18275  gap 0.233%  vortices 9  197 s
+
+[vortex_om0.80_seed162_N10_st2001_nx64_sf_rs_b200]
+    step     0  loss 6.38818
+    step  1000  loss 4.17530
+    step  2000  loss 4.17464
+  energy 4.17518  gap 0.051%  vortices 10  432 s
+
+[vortex_om0.80_seed162_N11_st2001_nx64_sf_rs_b200]
+    step     0  loss 6.46720
+    step  1000  loss 4.17452
+    step  2000  loss 4.17347
+  energy 4.17443  gap 0.033%  vortices 11  383 s
+
+[vortex_om0.80_seed162_N12_st2001_nx64_sf_rs_b200]
+    step     0  loss 6.58462
+    step 400: moved 1 core(s) back inside the cloud (edge radius 5.2)
+    step  1000  loss 4.17541
+    step  2000  loss 4.17420
+  energy 4.17620  gap 0.076%  vortices 12  424 s
+
+Omega=0.80  vortex within 0.1%: 1/1  within 0.5%: 1/1  median gap 0.033%  mean time 2584 s
+Device: cuda
+
+[vortex_om0.80_seed163_N5_st2001_nx64_sf_rs_b200]
+    step     0  loss 6.34760
+    step  1000  loss 4.31606
+    step  2000  loss 4.30192
+  energy 4.30433  gap 3.146%  vortices 5  267 s
+
+[vortex_om0.80_seed163_N6_st2001_nx64_sf_rs_b200]
+    step     0  loss 6.32666
+    step  1000  loss 4.25534
+    step  2000  loss 4.25241
+  energy 4.25342  gap 1.926%  vortices 6  271 s
+
+[vortex_om0.80_seed163_N7_st2001_nx64_sf_rs_b200]
+    step     0  loss 6.33817
+    step  1000  loss 4.21275
+    step  2000  loss 4.21143
+  energy 4.21164  gap 0.925%  vortices 7  284 s
+
+[vortex_om0.80_seed163_N8_st2001_nx64_sf_rs_b200]
+    step     0  loss 6.30231
+    step  1000  loss 4.18914
+    step  2000  loss 4.18909
+  energy 4.18908  gap 0.384%  vortices 8  308 s
+
+[vortex_om0.80_seed163_N9_st2001_nx64_sf_rs_b200]
+    step     0  loss 6.34957
+    step  1000  loss 4.18230
+    step  2000  loss 4.18203
+  energy 4.18236  gap 0.223%  vortices 9  339 s
+
+[vortex_om0.80_seed163_N10_st2001_nx64_sf_rs_b200]
+    step     0  loss 6.39639
+    step  1000  loss 4.17527
+    step  2000  loss 4.17439
+  energy 4.17503  gap 0.048%  vortices 10  389 s
+
+[vortex_om0.80_seed163_N11_st2001_nx64_sf_rs_b200]
+    step     0  loss 6.46840
+    step  1000  loss 4.17353
+    step  2000  loss 4.17344
+  energy 4.17453  gap 0.036%  vortices 11  399 s
+
+[vortex_om0.80_seed163_N12_st2001_nx64_sf_rs_b200]
+    step     0  loss 6.60407
+    step 600: moved 1 core(s) back inside the cloud (edge radius 5.3)
+    step  1000  loss 4.17584
+    step  2000  loss 4.17433
+  energy 4.17634  gap 0.079%  vortices 12  394 s
+
+Omega=0.80  vortex within 0.1%: 1/1  within 0.5%: 1/1  median gap 0.036%  mean time 2652 s
+Device: cuda
+
+[vortex_om0.80_seed161_N3_st2001_nx64_sf_rs_g1.2]
+    step     0  loss 4.35269
+    step  1000  loss 3.72482
+    step  2000  loss 3.72461
+  energy 3.72471  gap 0.595%  vortices 3  206 s
+
+[vortex_om0.80_seed161_N4_st2001_nx64_sf_rs_g1.2]
+    step     0  loss 4.34275
+    step  1000  loss 3.70292
+    step  2000  loss 3.70293
+  energy 3.70300  gap 0.009%  vortices 4  214 s
+
+[vortex_om0.80_seed161_N5_st2001_nx64_sf_rs_g1.2]
+    step     0  loss 4.28774
+    step 400: moved 1 core(s) back inside the cloud (edge radius 4.7)
+    step  1000  loss 3.71085
+    step  2000  loss 3.71063
+  energy 3.71073  gap 0.218%  vortices 5  235 s
+
+[vortex_om0.80_seed161_N6_st2001_nx64_sf_rs_g1.2]
+    step     0  loss 4.33180
+    step 600: moved 2 core(s) back inside the cloud (edge radius 4.7)
+    step  1000  loss 3.70384
+    step  2000  loss 3.70297
+  energy 3.70305  gap 0.010%  vortices 4  251 s
+
+Omega=0.80  vortex within 0.1%: 1/1  within 0.5%: 1/1  median gap 0.009%  mean time 905 s
+Device: cuda
+
+[vortex_om0.80_seed162_N3_st2001_nx64_sf_rs_g1.2]
+    step     0  loss 4.35960
+    step  1000  loss 3.72468
+    step  2000  loss 3.72458
+  energy 3.72469  gap 0.595%  vortices 3  202 s
+
+[vortex_om0.80_seed162_N4_st2001_nx64_sf_rs_g1.2]
+    step     0  loss 4.35772
+    step  1000  loss 3.70307
+    step  2000  loss 3.70284
+  energy 3.70292  gap 0.007%  vortices 4  205 s
+
+[vortex_om0.80_seed162_N5_st2001_nx64_sf_rs_g1.2]
+    step     0  loss 4.30528
+    step 400: moved 1 core(s) back inside the cloud (edge radius 4.7)
+    step  1000  loss 3.71088
+    step  2000  loss 3.71064
+  energy 3.71078  gap 0.219%  vortices 5  228 s
+
+[vortex_om0.80_seed162_N6_st2001_nx64_sf_rs_g1.2]
+    step     0  loss 4.33303
+    step 400: moved 2 core(s) back inside the cloud (edge radius 4.6)
+    step  1000  loss 3.71105
+    step  2000  loss 3.71067
+  energy 3.71083  gap 0.220%  vortices 5  261 s
+
+Omega=0.80  vortex within 0.1%: 1/1  within 0.5%: 1/1  median gap 0.007%  mean time 897 s
+Device: cuda
+
+[vortex_om0.80_seed163_N3_st2001_nx64_sf_rs_g1.2]
+    step     0  loss 4.34220
+    step  1000  loss 3.72462
+    step  2000  loss 3.72456
+  energy 3.72466  gap 0.594%  vortices 3  196 s
+
+[vortex_om0.80_seed163_N4_st2001_nx64_sf_rs_g1.2]
+    step     0  loss 4.33933
+    step  1000  loss 3.70294
+    step  2000  loss 3.70280
+  energy 3.70288  gap 0.006%  vortices 4  228 s
+
+[vortex_om0.80_seed163_N5_st2001_nx64_sf_rs_g1.2]
+    step     0  loss 4.29382
+    step 400: moved 1 core(s) back inside the cloud (edge radius 4.6)
+    step  1000  loss 3.71098
+    step  2000  loss 3.71070
+  energy 3.71080  gap 0.220%  vortices 5  247 s
+
+[vortex_om0.80_seed163_N6_st2001_nx64_sf_rs_g1.2]
+    step     0  loss 4.31636
+    step 400: moved 2 core(s) back inside the cloud (edge radius 4.6)
+    step  1000  loss 3.71191
+    step  2000  loss 3.71080
+  energy 3.71094  gap 0.223%  vortices 5  270 s
+
+Omega=0.80  vortex within 0.1%: 1/1  within 0.5%: 1/1  median gap 0.006%  mean time 940 s
+b100_g1_o0.68: E=3.58086 N=3 starts=24 classical success/start=0.42 11.9 s/start
+b100_g1_o0.80: E=3.19037 N=7 starts=24 classical success/start=0.62 19.2 s/start
+b100_g1_o0.85: E=2.95568 N=8 starts=24 classical success/start=0.42 31.6 s/start
+b100_g1_o0.90: E=2.64849 N=12 starts=24 classical success/start=1.00 89.8 s/start
+b200_g1_o0.80: E=4.17304 N=11 starts=24 classical success/start=1.00 99.4 s/start
+b100_g1.2_o0.80: E=3.70267 N=4 starts=24 classical success/start=0.58 52.6 s/start
+b50_g1_o0.80: E=2.49578 N=4 starts=24 classical success/start=0.75 35.4 s/start
+Device: cuda
+
+Omega=0.80  vortex within 0.1%: 1/1  within 0.5%: 1/1  median gap 0.002%  mean time 1312 s
+Device: cuda
+
+Omega=0.80  vortex within 0.1%: 1/1  within 0.5%: 1/1  median gap 0.002%  mean time 1372 s
+Device: cuda
+
+Omega=0.80  vortex within 0.1%: 1/1  within 0.5%: 1/1  median gap 0.002%  mean time 1289 s
+Device: cuda
+
+Omega=0.80  vortex within 0.1%: 1/1  within 0.5%: 1/1  median gap 0.043%  mean time 3059 s
+Device: cuda
+
+Omega=0.80  vortex within 0.1%: 1/1  within 0.5%: 1/1  median gap 0.033%  mean time 2584 s
+Device: cuda
+
+Omega=0.80  vortex within 0.1%: 1/1  within 0.5%: 1/1  median gap 0.036%  mean time 2652 s
+Device: cuda
+
+Omega=0.80  vortex within 0.1%: 1/1  within 0.5%: 1/1  median gap 0.009%  mean time 905 s
+Device: cuda
+
+Omega=0.80  vortex within 0.1%: 1/1  within 0.5%: 1/1  median gap 0.007%  mean time 897 s
+Device: cuda
+
+Omega=0.80  vortex within 0.1%: 1/1  within 0.5%: 1/1  median gap 0.006%  mean time 940 s

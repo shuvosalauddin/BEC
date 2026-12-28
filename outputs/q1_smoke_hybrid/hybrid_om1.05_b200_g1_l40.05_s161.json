@@ -1,0 +1,23 @@
+{
+ "omega": 1.05,
+ "beta": 200.0,
+ "gamma_y": 1.0,
+ "lambda4": 0.05,
+ "no_ellip": false,
+ "seed": 161,
+ "cg_best_energy": 5.705213028532181,
+ "cg_success_rate": 0.5,
+ "cg_mean_seconds": 34.42510497570038,
+ "cg_mean_iters": 3999.0,
+ "vortex_best_N": 10,
+ "vortex_energy": 177.89388841479516,
+ "vortex_gap_percent": 3018.0937150391846,
+ "vortex_nv": 9,
+ "vortex_scan_seconds": 10.072495222091675,
+ "hybrid_energy": 5.705213013860925,
+ "hybrid_gap_percent": 0.0,
+ "hybrid_nv": 5,
+ "hybrid_cg_iters": 1125,
+ "hybrid_polish_seconds": 7.906390905380249,
+ "hybrid_total_seconds": 17.978886127471924
+}

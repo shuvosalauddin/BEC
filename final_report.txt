@@ -1,0 +1,140 @@
+==============================================================================
+1. HEADLINE: fresh seeds, beta = 100, isotropic trap
+   success = within 0.1% of the reference energy with the right number of vortices
+==============================================================================
+
+Omega = 0.68   (reference: 3 vortices)
+   Ansatz, N chosen blindly                      5/5  (100%, 95% CI 48-100%)                  energy-only 5/5   time/run    717 s
+   VRA, Kong recipe (warm start)                 5/5  (100%, 95% CI 48-100%)                  energy-only 5/5   time/run    140 s
+   Free network + VRA, random start              3/5  (60%, 95% CI 15-95%)                    energy-only 3/5   time/run    164 s
+   Soft winding penalty + VRA (told N)           1/5  (20%, 95% CI 1-72%)                     energy-only 1/5   time/run    321 s
+   Soft penalty + VRA (told N and positions)     1/5  (20%, 95% CI 1-72%)                     energy-only 1/5   time/run    737 s
+      ansatz vs VRA, Kong recipe (warm start): one-sided Fisher p = 1.000
+      ansatz vs Free network + VRA, random start: one-sided Fisher p = 0.222
+      ansatz vs Soft winding penalty + VRA (told N): one-sided Fisher p = 0.024
+      ansatz vs Soft penalty + VRA (told N and positions): one-sided Fisher p = 0.024
+
+Omega = 0.80   (reference: 7 vortices)
+   Ansatz, N chosen blindly                      4/5  (80%, 95% CI 28-99%)                    energy-only 4/5   time/run   1848 s
+   VRA, Kong recipe (warm start)                 1/5  (20%, 95% CI 1-72%)                     energy-only 1/5   time/run    172 s
+   VRA, best tuned setting                       4/5  (80%, 95% CI 28-99%)                    energy-only 4/5   time/run    132 s
+   Free network + VRA, random start              0/5  (0%, 95% CI 0-52%)                      energy-only 0/5   time/run    198 s
+   Soft winding penalty + VRA (told N)           0/5  (0%, 95% CI 0-52%)                      energy-only 0/5   time/run    408 s
+   Soft penalty + VRA (told N and positions)     0/5  (0%, 95% CI 0-52%)                      energy-only 0/5   time/run   1779 s
+      ansatz vs VRA, Kong recipe (warm start): one-sided Fisher p = 0.103
+      ansatz vs VRA, best tuned setting: one-sided Fisher p = 0.778
+      ansatz vs Free network + VRA, random start: one-sided Fisher p = 0.024
+      ansatz vs Soft winding penalty + VRA (told N): one-sided Fisher p = 0.024
+      ansatz vs Soft penalty + VRA (told N and positions): one-sided Fisher p = 0.024
+
+Omega = 0.85   (reference: 8 vortices)
+   Ansatz, N chosen blindly                      4/4  (100%, 95% CI 40-100%)                  energy-only 4/4   time/run   3287 s
+   VRA, Kong recipe (warm start)                 3/4  (75%, 95% CI 19-99%)                    energy-only 3/4   time/run    185 s
+   Free network + VRA, random start              2/4  (50%, 95% CI 7-93%)                     energy-only 2/4   time/run    217 s
+   Soft winding penalty + VRA (told N)           0/4  (0%, 95% CI 0-60%)                      energy-only 0/4   time/run    385 s
+   Soft penalty + VRA (told N and positions)     0/4  (0%, 95% CI 0-60%)                      energy-only 0/4   time/run   1583 s
+      ansatz vs VRA, Kong recipe (warm start): one-sided Fisher p = 0.500
+      ansatz vs Free network + VRA, random start: one-sided Fisher p = 0.214
+      ansatz vs Soft winding penalty + VRA (told N): one-sided Fisher p = 0.014
+      ansatz vs Soft penalty + VRA (told N and positions): one-sided Fisher p = 0.014
+
+Omega = 0.90   (reference: 12 vortices)
+   Ansatz, N chosen blindly                      3/3  (100%, 95% CI 29-100%)                  energy-only 3/3   time/run   4360 s
+   VRA, Kong recipe (warm start)                 0/3  (0%, 95% CI 0-71%)                      energy-only 0/3   time/run    138 s
+   VRA, best tuned setting                       0/3  (0%, 95% CI 0-71%)                      energy-only 0/3   time/run    285 s
+   Free network + VRA, random start              0/3  (0%, 95% CI 0-71%)                      energy-only 0/3   time/run    164 s
+   Soft winding penalty + VRA (told N)           0/3  (0%, 95% CI 0-71%)                      energy-only 0/3   time/run    311 s
+   Soft penalty + VRA (told N and positions)     0/3  (0%, 95% CI 0-71%)                      energy-only 0/3   time/run   1975 s
+      ansatz vs VRA, Kong recipe (warm start): one-sided Fisher p = 0.050
+      ansatz vs VRA, best tuned setting: one-sided Fisher p = 0.050
+      ansatz vs Free network + VRA, random start: one-sided Fisher p = 0.050
+      ansatz vs Soft winding penalty + VRA (told N): one-sided Fisher p = 0.050
+      ansatz vs Soft penalty + VRA (told N and positions): one-sided Fisher p = 0.050
+
+All speeds pooled:
+   Ansatz, N chosen blindly                      16/17  (94%, 95% CI 71-100%)
+   VRA, Kong recipe (warm start)                 9/17  (53%, 95% CI 28-77%)
+   VRA, best tuned setting                       4/8  (50%, 95% CI 16-84%)
+   Free network + VRA, random start              5/17  (29%, 95% CI 10-56%)
+   Soft winding penalty + VRA (told N)           1/17  (6%, 95% CI 0-29%)
+   Soft penalty + VRA (told N and positions)     1/17  (6%, 95% CI 0-29%)
+      ansatz vs VRA, Kong recipe (warm start): p = 0.0083
+      ansatz vs VRA, best tuned setting: p = 0.0235
+      ansatz vs Free network + VRA, random start: p = 0.0001
+      ansatz vs Soft winding penalty + VRA (told N): p = 0.0000
+      ansatz vs Soft penalty + VRA (told N and positions): p = 0.0000
+
+==============================================================================
+2. VORTEX POSITIONS (rms distance to the reference lattice, modulo rotation; trap units)
+==============================================================================
+   Ansatz, N chosen blindly                      median 0.043   worst 0.065   (runs with the right count: 16)
+   VRA, Kong recipe (warm start)                 median 0.034   worst 0.099   (runs with the right count: 9)
+   VRA, best tuned setting                       median 0.046   worst 0.553   (runs with the right count: 6)
+   Free network + VRA, random start              median 0.046   worst 0.723   (runs with the right count: 6)
+   Soft winding penalty + VRA (told N)           median 0.602   worst 1.189   (runs with the right count: 2)
+   Soft penalty + VRA (told N and positions)     median 0.015   worst 0.015   (runs with the right count: 1)
+
+==============================================================================
+3. COST (seconds on this computer; two streams shared the GPU, so absolute times are inflated)
+==============================================================================
+   Omega 0.68: ansatz scan    717 s per seed (8004 steps);  VRA one try 140 s (+ two pretraining runs);  classical: 3 s per start, 42% of starts reach the ground state
+   Omega 0.80: ansatz scan   1848 s per seed (13607 steps);  VRA one try 172 s (+ two pretraining runs);  classical: 5 s per start, 62% of starts reach the ground state
+   Omega 0.85: ansatz scan   3287 s per seed (21007 steps);  VRA one try 185 s (+ two pretraining runs);  classical: 11 s per start, 42% of starts reach the ground state
+   Omega 0.90: ansatz scan   4360 s per seed (30010 steps);  VRA one try 138 s (+ two pretraining runs);  classical: 18 s per start, 100% of starts reach the ground state
+   Classical solver timed on THIS computer (single thread):
+      b100_g1_o0.68: 11.9 s per start, 42% of starts succeed
+      b100_g1_o0.80: 19.2 s per start, 62% of starts succeed
+      b100_g1_o0.85: 31.6 s per start, 42% of starts succeed
+      b100_g1_o0.90: 89.8 s per start, 100% of starts succeed
+
+==============================================================================
+4. ABLATIONS at Omega = 0.80, N = 8, 2001 steps (success = within 0.1% and 7 vortices)
+==============================================================================
+   full model (spread start + rescue + ellipticity)   3/5  (60%, 95% CI 15-95%)
+   neither spread nor rescue                          3/5  (60%, 95% CI 15-95%)
+   no spread start (rescue only)                      5/5  (100%, 95% CI 48-100%)
+   no rescue (spread start only)                      2/5  (40%, 95% CI 5-85%)
+   cores frozen at their start                        0/5  (0%, 95% CI 0-52%)
+   no ellipticity                                     5/5  (100%, 95% CI 48-100%)
+
+==============================================================================
+5. CHEAPER N SCAN (short runs for every N, then train only the winner)
+==============================================================================
+   Omega 0.80: cheap scan 3/4  (75%, 95% CI 19-99%), 818 s per seed
+              full scan  3/4  (75%, 95% CI 19-99%), 1766 s per seed (same seeds)
+   Omega 0.85: cheap scan 3/3  (100%, 95% CI 29-100%), 1134 s per seed
+              full scan  3/3  (100%, 95% CI 29-100%), 3378 s per seed (same seeds)
+
+==============================================================================
+6. VRA TUNING (old seeds 112, 114, 116) and the chosen setting on fresh seeds
+==============================================================================
+   Omega 0.80  lr0.002      1/3 successes, median gap 0.431%
+   Omega 0.80  lr0.008      1/3 successes, median gap 0.124%
+   Omega 0.80  mult2        3/3 successes, median gap 0.008%
+   Omega 0.80  steps10001   1/3 successes, median gap 0.123%
+   Omega 0.80  switch2000   1/3 successes, median gap 0.130%
+   Omega 0.80  switch4000   1/3 successes, median gap 0.127%
+   Omega 0.90  lr0.002      0/3 successes, median gap 1.377%
+   Omega 0.90  lr0.008      0/3 successes, median gap 0.575%
+   Omega 0.90  mult2        0/3 successes, median gap 0.530%
+   Omega 0.90  steps10001   0/3 successes, median gap 0.181%
+   Omega 0.90  switch2000   0/3 successes, median gap 0.384%
+   Omega 0.90  switch4000   0/3 successes, median gap 0.429%
+   fresh seeds, chosen setting, Omega 0.80: 4/5  (80%, 95% CI 28-99%)
+   fresh seeds, chosen setting, Omega 0.90: 0/3  (0%, 95% CI 0-71%)
+
+==============================================================================
+7. OTHER SETTINGS (Omega = 0.80)
+==============================================================================
+   beta50:
+      ansatz, blind N        3/3  (100%, 95% CI 29-100%)
+      VRA                    2/3  (67%, 95% CI 9-99%)
+      free network + VRA     2/3  (67%, 95% CI 9-99%)
+   beta200:
+      ansatz, blind N        3/3  (100%, 95% CI 29-100%)
+      VRA                    0/3  (0%, 95% CI 0-71%)
+      free network + VRA     0/3  (0%, 95% CI 0-71%)
+   gamma1.2:
+      ansatz, blind N        3/3  (100%, 95% CI 29-100%)
+      VRA                    3/3  (100%, 95% CI 29-100%)
+      free network + VRA     3/3  (100%, 95% CI 29-100%)

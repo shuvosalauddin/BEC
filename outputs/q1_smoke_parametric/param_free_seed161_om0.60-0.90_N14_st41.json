@@ -1,0 +1,53 @@
+{
+ "method": "param_free",
+ "seed": 161,
+ "omega_min": 0.6,
+ "omega_max": 0.9,
+ "n_max": 14,
+ "steps": 41,
+ "beta": 100.0,
+ "gamma_y": 1.0,
+ "train_seconds": 2.3806679248809814,
+ "eval_seconds": 0.024105548858642578,
+ "eval": [
+  {
+   "omega": 0.68,
+   "energy": 5.163599423349867,
+   "ref_energy": 3.5808605039724415,
+   "gap_percent": 44.19996025038137,
+   "n_vortices": 1,
+   "ref_N": 3,
+   "eval_seconds": 0.014078378677368164,
+   "centers": [
+    [
+     -0.609,
+     0.984,
+     1
+    ]
+   ],
+   "radii": [
+    1.157210871017033
+   ]
+  },
+  {
+   "omega": 0.8,
+   "energy": 5.093325219486408,
+   "ref_energy": 3.1903717224971944,
+   "gap_percent": 59.64676415510973,
+   "n_vortices": 1,
+   "ref_N": 7,
+   "eval_seconds": 0.010027170181274414,
+   "centers": [
+    [
+     0.609,
+     -0.891,
+     1
+    ]
+   ],
+   "radii": [
+    1.0792414002437083
+   ]
+  }
+ ],
+ "pt": "outputs\\q1_smoke_parametric\\param_free_seed161_om0.60-0.90_N14_st41.pt"
+}

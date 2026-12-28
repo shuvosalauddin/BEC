@@ -1,0 +1,1 @@
+{"method": "vortexscan", "omega": 0.8, "seed": 162, "N": 3, "energy": 3.278756992199286, "gap_percent": 2.77037528507524, "n_vortices": 3, "centers": [[0.234, -1.266, 1], [-1.172, 0.328, 1], [0.984, 0.703, 1]], "seconds": 59.21894884109497, "steps": 800, "beta": 100.0, "gamma_y": 1.0, "pt": "outputs\\fin4_cheap\\vortexscan_om0.80_seed162_N3_st800_nx64_sf_rs.pt"}

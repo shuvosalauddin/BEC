@@ -1,0 +1,1 @@
+{"method": "vortex", "omega": 0.68, "seed": 161, "N": 2, "energy": 3.6673527649045807, "gap_percent": 2.4154043654085022, "n_vortices": 2, "centers": [[0.703, -0.891, 1], [-0.703, 0.516, 1]], "seconds": 6.00585675239563, "steps": 61, "beta": 100.0, "gamma_y": 1.0, "pt": "outputs\\smoke_ansatz\\vortex_om0.68_seed161_N2_st61_nx64_sf_rs.pt"}
