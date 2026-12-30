@@ -80,12 +80,13 @@ class ControlNet(Net):
         super().__init__()
         with torch.no_grad():
             self.linearOut.weight *= 0.1
-        self.log_c = nn.Parameter(torch.tensor(float(np.log(0.15))))
+        self.log_cx = nn.Parameter(torch.tensor(float(np.log(0.15))))
+        self.log_cy = nn.Parameter(torch.tensor(float(np.log(0.15 * max(GAMMA_Y, 1.0) ** 2))))
 
     def forward(self, xy, z):
         X = torch.cat([xy, torch.zeros_like(xy[:, :1])], dim=1)
         out = self.body(X)
-        env = torch.exp(-torch.exp(self.log_c) * (xy ** 2).sum(dim=1))
+        env = torch.exp(-torch.exp(self.log_cx) * xy[:, 0] ** 2 - torch.exp(self.log_cy) * xy[:, 1] ** 2)
         return (1.0 + out[:, 0]) * env, out[:, 1] * env
 
 
@@ -94,36 +95,47 @@ class VortexNet(Net):
         super().__init__()
         with torch.no_grad():
             self.linearOut.weight *= 0.1
-        if spread:   # evenly spread over the disc (sunflower pattern), random turn and wobble
-            k = torch.arange(n_vortex, dtype=torch.float32)
-            r = init_radius * torch.sqrt((k + 0.5) / n_vortex)
-            t = 2.39996 * k + 2 * np.pi * torch.rand(1)
-            r = (r + 0.05 * torch.randn(n_vortex)).clamp(min=0.0)
-        else:        # random in a disc
-            r = init_radius * torch.sqrt(torch.rand(n_vortex))
-            t = 2 * np.pi * torch.rand(n_vortex)
-        self.pos = nn.Parameter(torch.stack([r * torch.cos(t), r * torch.sin(t)], dim=1))
-        self.log_eps = nn.Parameter(torch.full((n_vortex,), float(np.log(0.5))))
-        self.mu = nn.Parameter(torch.zeros(n_vortex, 2), requires_grad=not no_ellip)
-        self.log_c = nn.Parameter(torch.tensor(float(np.log(0.15))))
+        if isinstance(init_radius, (tuple, list)):
+            rx, ry = float(init_radius[0]), float(init_radius[1])
+        else:
+            rx, ry = float(init_radius), float(init_radius) / max(GAMMA_Y, 1.0)
+        if n_vortex == 0:
+            self.pos = nn.Parameter(torch.zeros(0, 2))
+            self.log_eps = nn.Parameter(torch.zeros(0))
+            self.mu = nn.Parameter(torch.zeros(0, 2), requires_grad=False)
+        else:
+            if spread:   # evenly spread over the ellipse (sunflower pattern), random turn and wobble
+                k = torch.arange(n_vortex, dtype=torch.float32)
+                rr = torch.sqrt((k + 0.5) / n_vortex)
+                t = 2.39996 * k + 2 * np.pi * torch.rand(1)
+                rr = (rr + 0.02 * torch.randn(n_vortex)).clamp(min=0.0)
+            else:        # random in an ellipse
+                rr = torch.sqrt(torch.rand(n_vortex))
+                t = 2 * np.pi * torch.rand(n_vortex)
+            self.pos = nn.Parameter(torch.stack([rx * rr * torch.cos(t), ry * rr * torch.sin(t)], dim=1))
+            self.log_eps = nn.Parameter(torch.full((n_vortex,), float(np.log(0.5))))
+            self.mu = nn.Parameter(torch.zeros(n_vortex, 2), requires_grad=not no_ellip)
+        self.log_cx = nn.Parameter(torch.tensor(float(np.log(0.15))))
+        self.log_cy = nn.Parameter(torch.tensor(float(np.log(0.15 * max(GAMMA_Y, 1.0) ** 2))))
 
     def forward(self, xy, z):
         X = torch.cat([xy, torch.zeros_like(xy[:, :1])], dim=1)
         out = self.body(X)
-        a = out[:, 0] - torch.exp(self.log_c) * (xy ** 2).sum(dim=1)
+        a = out[:, 0] - torch.exp(self.log_cx) * xy[:, 0] ** 2 - torch.exp(self.log_cy) * xy[:, 1] ** 2
         phase = out[:, 1]
         re, im = torch.cos(phase), torch.sin(phase)
 
-        dx = xy[:, :1] - self.pos[:, 0]                        # (points, vortices)
-        dy = xy[:, 1:] - self.pos[:, 1]
-        norm = torch.sqrt((self.mu ** 2).sum(dim=1) + 1)
-        m1, m2 = 0.9 * self.mu[:, 0] / norm, 0.9 * self.mu[:, 1] / norm
-        wx = dx + m1 * dx + m2 * dy
-        wy = dy + m2 * dx - m1 * dy
-        size = torch.sqrt(wx ** 2 + wy ** 2 + torch.exp(2 * self.log_eps))
-        fx, fy = wx / size, wy / size
-        for k in range(self.pos.shape[0]):
-            re, im = re * fx[:, k] - im * fy[:, k], re * fy[:, k] + im * fx[:, k]
+        if self.pos.shape[0] > 0:
+            dx = xy[:, :1] - self.pos[:, 0]                        # (points, vortices)
+            dy = xy[:, 1:] - self.pos[:, 1]
+            norm = torch.sqrt((self.mu ** 2).sum(dim=1) + 1)
+            m1, m2 = 0.9 * self.mu[:, 0] / norm, 0.9 * self.mu[:, 1] / norm
+            wx = dx + m1 * dx + m2 * dy
+            wy = dy + m2 * dx - m1 * dy
+            size = torch.sqrt(wx ** 2 + wy ** 2 + torch.exp(2 * self.log_eps))
+            fx, fy = wx / size, wy / size
+            for k in range(self.pos.shape[0]):
+                re, im = re * fx[:, k] - im * fy[:, k], re * fy[:, k] + im * fx[:, k]
 
         amp = torch.exp(a - a.max().detach())
         return amp * re, amp * im
@@ -191,35 +203,56 @@ def score_psi(psi, omega, n=128):
 
 
 def rescue_cores(model, base, z, opt, step):
-    """Move any core that has left the cloud back to a random spot inside it."""
+    """Move any core that has left the (possibly anisotropic) cloud back inside it."""
+    if model.pos.shape[0] == 0:
+        return
     with torch.no_grad():
         u, v = model(base, z)
         rho = u ** 2 + v ** 2
-        r = base.norm(dim=1)
-        edge = r[rho > 0.05 * rho.max()].max()
-        out = model.pos.norm(dim=1) > edge - 0.3
+        inside = rho > 0.05 * rho.max()
+        edge_x = base[inside, 0].abs().max().clamp(min=0.5)
+        edge_y = base[inside, 1].abs().max().clamp(min=0.5)
+        # Elliptical check so anisotropic clouds don't respawn cores outside the compressed axis
+        ell_r = torch.sqrt((model.pos[:, 0] / edge_x) ** 2 + (model.pos[:, 1] / edge_y) ** 2)
+        out = ell_r > 0.85
         k = int(out.sum())
         if k:
-            rr = 0.65 * edge * torch.sqrt(torch.rand(k, device=base.device))
+            rr = 0.65 * torch.sqrt(torch.rand(k, device=base.device))
             tt = 2 * np.pi * torch.rand(k, device=base.device)
-            model.pos[out] = torch.stack([rr * torch.cos(tt), rr * torch.sin(tt)], dim=1)
+            model.pos[out] = torch.stack([edge_x * rr * torch.cos(tt), edge_y * rr * torch.sin(tt)], dim=1)
             opt.state.pop(model.pos, None)      # forget the old Adam memory for the cores
-            print(f'    step {step}: moved {k} core(s) back inside the cloud (edge radius {edge:.1f})', flush=True)
+            print(f'    step {step}: moved {k} core(s) back inside the cloud (rx={edge_x:.1f}, ry={edge_y:.1f})', flush=True)
+
+
+def r_cloud_xy(omega):
+    """Anisotropic rotating-frame Thomas-Fermi radii (rx, ry)."""
+    om_x = max(1.0 - omega ** 2, 1e-3)
+    om_y = max(GAMMA_Y ** 2 - omega ** 2, 1e-3)
+    mu = np.sqrt(BETA * np.sqrt(om_x * om_y) / np.pi)
+    return float(np.sqrt(2.0 * mu / om_x)), float(np.sqrt(2.0 * mu / om_y))
 
 
 def r_cloud(omega):
-    """Thomas-Fermi radius of the cloud, from omega and beta only."""
-    return (2 * np.sqrt(BETA / (np.pi * (1 - omega ** 2)))) ** 0.5
+    """Effective cloud radius (geometric mean sqrt(rx * ry)) from omega, beta, and gamma_y."""
+    rx, ry = r_cloud_xy(omega)
+    return float(np.sqrt(rx * ry))
 
 
-def circulation(model, z, radius, device, n_pts=128, center=(0.0, 0.0), eps=1e-2):
-    """Phase winding (circulation / 2 pi) of psi round a circle; differentiable and core-regularized."""
+def circulation(model, z, radius, device, n_pts=128, center=(0.0, 0.0), eps=1e-5, norm_scale=None):
+    """Phase winding (circulation / 2 pi) of normalized psi round a circle.
+
+    Normalizing (u, v) by norm_scale (||psi||_2) ensures eps acts relative to the
+    physical normalized density instead of shrinking with arbitrary network amplitude.
+    """
     dtype = next(model.parameters()).dtype
     th = torch.linspace(0, 2 * np.pi, n_pts + 1, device=device, dtype=dtype)[:-1]
     xy = torch.stack([center[0] + radius * torch.cos(th), center[1] + radius * torch.sin(th)], dim=1).requires_grad_(True)
     u, v = model(xy, z)
     du = torch.autograd.grad(u.sum(), xy, create_graph=True)[0]
     dv = torch.autograd.grad(v.sum(), xy, create_graph=True)[0]
+    if norm_scale is not None:
+        s = float(max(norm_scale, 1e-6))
+        u, v, du, dv = u / s, v / s, du / s, dv / s
     tang = torch.stack([-torch.sin(th), torch.cos(th)], dim=1)
     du_t, dv_t = (du * tang).sum(dim=1), (dv * tang).sum(dim=1)
     integrand = (u * dv_t - v * du_t) / (u ** 2 + v ** 2 + eps)
@@ -246,15 +279,18 @@ def polish_lbfgs(model, omega, z, a, device, soft_n=None, soft_centers=None):
     params = [p for p in model.parameters() if p.requires_grad]
     opt = torch.optim.LBFGS(params, lr=0.5, max_iter=20, history_size=20, line_search_fn='strong_wolfe')
     loop_radius = 0.8 * r_cloud(omega)
-    soft_eps = getattr(a, 'soft_eps', 1e-2)
+    soft_eps = getattr(a, 'soft_eps', 1e-5)
 
     def closure():
         opt.zero_grad()
         loss = energy_on_training_grid(model, xy, h, omega, omega, z)
         if soft_n is not None:
-            loss = loss + a.soft_weight * (circulation(model, z, loop_radius, device, eps=soft_eps) - soft_n) ** 2
+            with torch.no_grad():
+                u_g, v_g = model(xy.detach(), z)
+                psi_norm = float(torch.sqrt((u_g ** 2 + v_g ** 2).sum() * h * h).clamp(min=1e-6).item())
+            loss = loss + a.soft_weight * (circulation(model, z, loop_radius, device, eps=soft_eps, norm_scale=psi_norm) - soft_n) ** 2
             for c in (soft_centers or []):
-                loss = loss + a.soft_weight * (circulation(model, z, 0.35, device, 48, c, eps=soft_eps) - 1.0) ** 2
+                loss = loss + a.soft_weight * (circulation(model, z, 0.35, device, 48, c, eps=soft_eps, norm_scale=psi_norm) - 1.0) ** 2
         loss.backward()
         return loss
 
@@ -281,7 +317,7 @@ def train(model, omega, z, lr, use_vra, a, device, soft_n=None, soft_centers=Non
     sched = torch.optim.lr_scheduler.StepLR(opt, step_size=100, gamma=0.95)
     v_speed = virtual_speed(omega, a)
     loop_radius = 0.8 * r_cloud(omega)
-    soft_eps = getattr(a, 'soft_eps', 1e-2)
+    soft_eps = getattr(a, 'soft_eps', 1e-5)
 
     for step in range(a.steps):
         shift = (torch.rand(2, device=device) - 0.5) * (0 if a.no_jitter else h)
@@ -291,10 +327,13 @@ def train(model, omega, z, lr, use_vra, a, device, soft_n=None, soft_centers=Non
             rescue_cores(model, base, z, opt, step)
         opt.zero_grad()
         loss = energy_on_training_grid(model, xy, h, omega, speed, z)
-        if soft_n is not None:      # soft topology: ask for total winding soft_n round a loop
-            loss = loss + a.soft_weight * (circulation(model, z, loop_radius, device, eps=soft_eps) - soft_n) ** 2
+        if soft_n is not None:      # soft topology: ask for total winding soft_n round a loop (normalized psi)
+            with torch.no_grad():
+                u_g, v_g = model(base, z)
+                psi_norm = float(torch.sqrt((u_g ** 2 + v_g ** 2).sum() * h * h).clamp(min=1e-6).item())
+            loss = loss + a.soft_weight * (circulation(model, z, loop_radius, device, eps=soft_eps, norm_scale=psi_norm) - soft_n) ** 2
             for c in (soft_centers or []):      # oracle variant: winding 1 round every true core
-                loss = loss + a.soft_weight * (circulation(model, z, 0.35, device, 48, c, eps=soft_eps) - 1.0) ** 2
+                loss = loss + a.soft_weight * (circulation(model, z, 0.35, device, 48, c, eps=soft_eps, norm_scale=psi_norm) - 1.0) ** 2
         loss.backward()
         opt.step()
         sched.step()
@@ -305,6 +344,7 @@ def train(model, omega, z, lr, use_vra, a, device, soft_n=None, soft_centers=Non
 
 def tags(a):
     t = f"_nx{a.nx}"
+    t += f"_L{L:g}" if L != 6.0 else ""
     t += "_nojit" if a.no_jitter else ""
     t += "_sf" if a.spread else ""
     t += "_rs" if a.rescue else ""
@@ -316,7 +356,7 @@ def tags(a):
     t += f"_vsw{a.vra_switch}" if a.vra_switch != 3001 else ""
     t += f"_vm{a.vra_mult:g}" if a.vra_mult != 1.0 else ""
     t += f"_sw{a.soft_weight:g}" if a.soft_weight != 1.0 else ""
-    t += f"_se{a.soft_eps:g}" if getattr(a, 'soft_eps', 1e-2) != 1e-2 else ""
+    t += f"_se{a.soft_eps:g}" if getattr(a, 'soft_eps', 1e-5) != 1e-5 else ""
     t += "_pos" if a.soft_positions else ""
     t += f"_pl{a.polish_steps}" if getattr(a, 'polish_steps', 0) > 0 else ""
     t += "_f64" if getattr(a, 'polish_f64', False) else ""
@@ -324,12 +364,14 @@ def tags(a):
 
 
 def finish(method, omega, seed, n_vortex, a, device, out, name, model, z, seconds, extra=None):
-    energy, count, g, rho, centers, _ = evaluate(model, omega, z, device)
+    score_n = getattr(a, 'score_n', 128)
+    energy, count, g, rho, centers, _ = evaluate(model, omega, z, device, n=score_n)
+    edge_rho = float(max(rho[0, :].max(), rho[-1, :].max(), rho[:, 0].max(), rho[:, -1].max()) / rho.max())
     ref = ref_for(omega)
     result = {'method': method, 'omega': omega, 'seed': seed, 'N': n_vortex, 'energy': energy,
               'gap_percent': 100 * (energy - ref['energy']) / ref['energy'], 'n_vortices': count,
               'centers': centers, 'seconds': seconds, 'steps': a.steps, 'beta': BETA,
-              'gamma_y': GAMMA_Y}
+              'gamma_y': GAMMA_Y, 'box_L': L, 'score_n': int(score_n), 'edge_density_frac': edge_rho}
     result.update(extra or {})
     print(f"  energy {energy:.5f}  gap {result['gap_percent']:.3f}%  vortices {count}  "
           f"{seconds:.0f} s", flush=True)
@@ -372,9 +414,10 @@ def run(method, omega, seed, n_vortex, a, device, out, steps=None, label=None):
             if a.soft_positions:                  # ... and, in the strongest variant, where the cores are
                 soft_centers = [(c[0], c[1]) for c in ref_for(omega)['centers']]
     elif method == 'vortex':
-        # cloud radius from the Thomas-Fermi estimate; cores start inside 65% of it
-        model = VortexNet(n_vortex, init_radius=0.65 * r_cloud(omega) if a.spread else 2.5,
-                          spread=a.spread, no_ellip=a.no_ellip).to(device)
+        # cloud radii from the anisotropic Thomas-Fermi estimate; cores start inside 65% of them
+        rx, ry = r_cloud_xy(omega)
+        init_r = (0.65 * rx, 0.65 * ry) if a.spread else 2.5
+        model = VortexNet(n_vortex, init_radius=init_r, spread=a.spread, no_ellip=a.no_ellip).to(device)
         z, lr, use_vra = 0.0, 0.004, False
     elif method == 'vra':
         src_path = os.path.join(a.start_dir, f"model_om0.500_vra1_seed{seed}_nx64_st5001_pre.pkl")
@@ -414,8 +457,12 @@ def refine(best, omega, seed, a, device, scan_seconds, scan_steps):
 
 def auto_scan(omega, seed, a, device):
     """Blind choice of N: no reference, no knowledge of the answer.
-    Start from a quarter of the Feynman estimate of the vortex number."""
-    n = max(1, int(0.25 * omega * 2 * r_cloud(omega) ** 2 / 2 * 1.0))
+    Start from a quarter of the anisotropic Feynman estimate of the vortex number."""
+    if getattr(a, 'n_min', -1) >= 0:
+        n = int(a.n_min)
+    else:
+        est = int(0.25 * omega * r_cloud(omega) ** 2 / max(GAMMA_Y, 1.0))
+        n = max(0 if GAMMA_Y > 1.5 else 1, est)
     cheap = a.scan_steps > 0
     tol = a.tol * min(1.0, 100.0 / BETA) if getattr(a, 'adaptive_tol', False) else a.tol
     tries, best, bad = [], None, 0
@@ -450,7 +497,10 @@ def main():
                    help='choose N without the reference: start low, add one core at a time, '
                         'stop when two additions in a row do not lower the energy')
     p.add_argument('--tol', type=float, default=0.03, help='--auto: smallest useful energy drop, in percent')
+    p.add_argument('--n-min', type=int, default=-1, help='--auto: starting N (-1 = anisotropic Feynman heuristic)')
     p.add_argument('--n-max', type=int, default=16, help='--auto: largest N tried')
+    p.add_argument('--inter', type=float, default=6.0, help='box half-width L for [-L, L]^2')
+    p.add_argument('--score-n', type=int, default=128, help='FFT scoring grid resolution (match reference grid_n)')
     p.add_argument('--nx', type=int, default=64)
     p.add_argument('--steps', type=int, default=5001)
     p.add_argument('--pos-lr', type=float, default=0.02, help='learning rate of vortex positions')
@@ -465,7 +515,7 @@ def main():
     p.add_argument('--vra-switch', type=int, default=3001, help='step at which VRA returns to the true omega')
     p.add_argument('--vra-mult', type=float, default=1.0, help='1 = paper formula; 2 = twice as far above omega')
     p.add_argument('--soft-weight', type=float, default=1.0, help='weight of the soft winding penalty')
-    p.add_argument('--soft-eps', type=float, default=1e-2, help='core regularization epsilon in soft circulation denominator')
+    p.add_argument('--soft-eps', type=float, default=1e-5, help='core regularization epsilon in normalized circulation denominator')
     p.add_argument('--soft-positions', action='store_true', help='soft baseline is also told the true core positions')
     p.add_argument('--adaptive-tol', action='store_true', help='scale --tol by 100/beta for high interaction strengths')
     p.add_argument('--polish-steps', type=int, default=0, help='optional L-BFGS polish steps after Adam')
@@ -476,8 +526,8 @@ def main():
     p.add_argument('--start-dir', default=os.path.join(HERE, 'outputs', 'stage0'))
     p.add_argument('--out-dir', default=os.path.join(HERE, 'outputs', 'ansatz'))
     a = p.parse_args()
-    global BETA, GAMMA_Y
-    BETA, GAMMA_Y = a.beta, a.gamma_y
+    global BETA, GAMMA_Y, L
+    BETA, GAMMA_Y, L = a.beta, a.gamma_y, a.inter
     os.makedirs(a.out_dir, exist_ok=True)
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
     print('Device:', device)

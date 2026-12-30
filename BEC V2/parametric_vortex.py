@@ -1,15 +1,51 @@
 """Amortized parametric rotating-BEC solver: psi_theta(x, y; Omega).
 
-Trains ONE model over a continuous rotation range [omega_min, omega_max] and evaluates
-zero-shot at unseen Omega values (including across vortex-number transitions).
+This script trains ONE wavefunction model over a continuous rotation range
+``[omega_min, omega_max]`` and evaluates every requested Omega without
+retraining.  It therefore compares two encodings of the parametric solution:
 
-Compares:
-  - param_vortex: VortexNet with Omega-conditioned smooth body + Omega-conditioned
-                  vortex trajectories z_k(Omega). Excess cores naturally migrate
-                  outside the Thomas-Fermi cloud edge at lower Omega.
-  - param_free:   Free complex MLP conditioned on (x, y, Omega), Kong-style.
+* ``param_vortex`` explicitly inserts n_vortex complex vortex factors.  A
+  small core-network predicts how those factors move and how their regularized
+  envelope changes with Omega.
+* ``param_free`` is a complex MLP that receives normalized Omega as an
+  additional input and is not given explicit vortex structure.
 
-Reuses scoring and reference utilities from suite.py.
+The physical model and numerical scoring are shared with ``suite.py``:
+
+* minimize the two-dimensional Gross-Pitaevskii energy functional,
+* rotate the trap in the laboratory frame with angular speed Omega,
+* represent psi as real and imaginary parts u(x, y) and v(x, y),
+* normalize the wavefunction so that integral |psi|^2 dx dy = 1,
+* score density and phase on a 128 x 128 Fourier grid, and
+* compare the model energy and vortex number with values in ``refs.json``.
+
+Notation used here:
+
+* ``xy``: sampling coordinate tensor with columns x and y.
+* ``om`` / ``omega`` / ``Omega``: angular rotation speed.
+* ``om_norm``: Omega normalized to approximately [-1, 1] for network stability.
+* ``BETA``: dimensionless two-body interaction strength.
+* ``GAMMA_Y``: y-axis trap anisotropy relative to x.
+* ``L``: half-width of the computational square [-L, L]^2.
+* ``rho`` or ``|psi|^2``: condensate density.
+* ``lz``: angular-momentum operator ``x p_y - y p_x`` in expectation value.
+* ``c``: Gaussian radial exponent; ``log_c`` stores log(c) for positivity.
+* ``eps_k``: vortex-core regularization length; ``log_eps[k]`` stores log(eps).
+* ``mu``: two-component anisotropy parameter defining elliptical vortex cores.
+* ``w_k``: complex, elliptically transformed offset from vortex k.
+* ``fx`` / ``fy``: real and imaginary parts of ``w_k / sqrt(|w_k|^2 + eps_k^2)``.
+* ``a``: smooth logarithmic-amplitude feature output by the body network.
+* ``body``: smooth real-valued MLP that learns amplitude/phase features.
+* ``core_net``: Omega -> core displacement hyper-network for ``param_vortex``.
+* ``base_pos``: Omega-independent sunflower anchor positions for the cores.
+* ``VRA``: virtual/augmented rotation used as a curriculum for ``param_free``.
+* ``z``: the Omega argument in older helper APIs; in this file it is omega.
+* ``h``: training-grid spacing.
+* ``n_vortices``: sum of signed winding charges on grid plaquettes inside the cloud.
+* ``energy gap``: 100 * (model energy - reference energy) / reference energy.
+
+For the complete physics and glossary, including derivations and implementation
+mapping, see ``BEC_V2_THEORY.md`` in this directory.
 """
 import os
 os.environ.setdefault("KMP_DUPLICATE_LIB_OK", "TRUE")
@@ -194,7 +230,9 @@ def plot_sweep(summary_by_method, out_dir, tag):
         axes[1].plot(oms, nvs, 'o-', label=method)
     if summary_by_method:
         first = next(iter(summary_by_method.values()))['eval']
-        axes[1].plot([r['omega'] for r in first], [r['ref_N'] for r in first], 'k--', label='Reference N')
+        ref_pts = [(r['omega'], r['ref_N']) for r in first if r['ref_N'] is not None]
+        if ref_pts:
+            axes[1].plot([o for o, _ in ref_pts], [n for _, n in ref_pts], 'k--', label='Reference N')
     axes[0].axhline(0.1, color='gray', ls='--', lw=1, label='0.1% threshold')
     axes[0].set_xlabel(r'$\Omega$')
     axes[0].set_ylabel('Energy gap (%)')
@@ -220,6 +258,8 @@ def main():
     p.add_argument('--n-max', type=int, default=14, help='number of built-in vortex factors')
     p.add_argument('--nx', type=int, default=64)
     p.add_argument('--steps', type=int, default=4001)
+    p.add_argument('--free-steps-mult', type=float, default=1.0,
+                   help='multiply training steps for param_free to compute-match param_vortex wall time')
     p.add_argument('--batch-omegas', type=int, default=4)
     p.add_argument('--lr', type=float, default=0.003)
     p.add_argument('--core-lr', type=float, default=0.008)
@@ -239,8 +279,10 @@ def main():
     om_half = 0.5 * (a.omega_max - a.omega_min)
 
     summary = {}
+    base_steps = a.steps
     for method in a.methods:
         a.method = method
+        a.steps = int(round(base_steps * a.free_steps_mult)) if method == 'param_free' else base_steps
         name = f"{method}_seed{a.seed}_om{a.omega_min:.2f}-{a.omega_max:.2f}_N{a.n_max}_st{a.steps}"
         out_json = os.path.join(a.out_dir, name + '.json')
         if os.path.exists(out_json):

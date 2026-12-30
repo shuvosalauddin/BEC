@@ -60,7 +60,7 @@ def build_classical_solver(beta, gamma_y, lambda4, n=128, L=6.0):
         rho = np.abs(psi) ** 2
         return dot(psi, H_linear(psi, omega)) + 0.5 * beta * np.sum(rho ** 2) * dA
 
-    def minimize(psi, omega, max_iter=4000):
+    def minimize(psi, omega, max_iter=10000):
         psi = normalize(psi)
         E = energy(psi, omega)
         r_old = z_old = d = None
@@ -96,8 +96,11 @@ def build_classical_solver(beta, gamma_y, lambda4, n=128, L=6.0):
 
     def random_start(seed_idx, omega):
         rng = np.random.default_rng(2000 + seed_idx)
-        n_est = max(4, int(omega * 8))
-        pts = rng.uniform(-3.0, 3.0, size=(int(rng.integers(max(2, n_est // 2), n_est + 5)), 2))
+        n_est = max(4, int(omega * 8 / max(gamma_y, 1.0)))
+        n_lo = 0 if gamma_y > 1.3 else max(2, n_est // 2)
+        pts = rng.uniform(-3.0, 3.0, size=(int(rng.integers(n_lo, n_est + 5)), 2))
+        if gamma_y > 1.0 and len(pts) > 0:
+            pts[:, 1] /= gamma_y
         psi = np.exp(-(X ** 2 + (gamma_y * Y) ** 2) / 8).astype(complex)
         for x0, y0 in pts:
             w = (X - x0) + 1j * (Y - y0)
@@ -126,7 +129,11 @@ def train_vortex_hard(n_vortex, a, device):
     Y, X = torch.meshgrid(g, g, indexing='ij')
     base = torch.stack([X.ravel(), Y.ravel()], dim=1)
 
-    r_init = 2.8 if a.lambda4 > 0 else 0.65 * suite.r_cloud(min(a.omega, 0.96))
+    if a.lambda4 > 0:
+        r_init = 2.8
+    else:
+        rx, ry = suite.r_cloud_xy(min(a.omega, 0.96))
+        r_init = (0.65 * rx, 0.65 * ry)
     model = suite.VortexNet(n_vortex, init_radius=r_init, spread=True, no_ellip=a.no_ellip).to(device)
     opt = torch.optim.Adam([
         {'params': [p for n, p in model.named_parameters() if n != 'pos' and p.requires_grad], 'lr': 0.004},
@@ -165,8 +172,13 @@ def main():
     p.add_argument('--beta', type=float, default=200.0)
     p.add_argument('--gamma-y', type=float, default=1.0)
     p.add_argument('--lambda4', type=float, default=0.05, help='quartic trap coefficient lambda4*(x^2+y^2)^2')
+    p.add_argument('--inter', type=float, default=6.0, help='box half-width L for [-L, L]^2')
+    p.add_argument('--score-n', type=int, default=128, help='FFT solver/scoring grid resolution (match reference grid_n)')
     p.add_argument('--N-list', type=int, nargs='+', default=[10, 12, 14, 16])
     p.add_argument('--cg-starts', type=int, default=8, help='multi-start classical CG reference runs')
+    p.add_argument('--cg-max-iter', type=int, default=10000, help='max iterations per CG run')
+    p.add_argument('--ref-starts', type=int, default=0,
+                   help='independent classical CG starts to establish ref_e (0 = check refs.json or fall back to CG best)')
     p.add_argument('--nx', type=int, default=64)
     p.add_argument('--steps', type=int, default=1501)
     p.add_argument('--no-ellip', action='store_true')
@@ -176,22 +188,50 @@ def main():
 
     suite.BETA = a.beta
     suite.GAMMA_Y = a.gamma_y
+    suite.L = a.inter
     os.makedirs(a.out_dir, exist_ok=True)
+    tag = f"om{a.omega:.2f}_b{a.beta:g}_g{a.gamma_y:g}_l4{a.lambda4:g}_s{a.seed}" + (f"_L{a.inter:g}" if a.inter != 6.0 else "") + ("_noell" if a.no_ellip else "")
+    out_json = os.path.join(a.out_dir, f'hybrid_{tag}.json')
+    if os.path.exists(out_json):
+        print(f'already done: {out_json}', flush=True)
+        return
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
 
-    minimize_cg, random_start_cg, energy_cg = build_classical_solver(a.beta, a.gamma_y, a.lambda4)
+    minimize_cg, random_start_cg, energy_cg = build_classical_solver(
+        a.beta, a.gamma_y, a.lambda4, n=a.score_n, L=a.inter
+    )
+
+    # Independent reference (optional: from --ref-starts or refs.json when lambda4 == 0 and grid/box match)
+    indep_ref_e = None
+    if a.lambda4 == 0.0 and os.path.exists(os.path.join(HERE, 'refs.json')):
+        refs = json.load(open(os.path.join(HERE, 'refs.json')))
+        rk = f"b{a.beta:g}_g{a.gamma_y:g}_o{a.omega:.2f}"
+        if (rk in refs and abs(refs[rk].get('box_L', 6.0) - a.inter) < 1e-6
+                and int(refs[rk].get('grid_n', 128)) == a.score_n):
+            indep_ref_e = float(refs[rk]['energy'])
+    if indep_ref_e is None and a.ref_starts > 0:
+        ref_es = []
+        for i in range(a.ref_starts):
+            _, e_r, _, _ = minimize_cg(random_start_cg(500 + i, a.omega), a.omega, max_iter=a.cg_max_iter)
+            ref_es.append(e_r)
+        indep_ref_e = float(min(ref_es))
+        print(f'[Independent Ref ({a.ref_starts} starts)] E={indep_ref_e:.5f}', flush=True)
 
     # 1. Multi-start classical CG benchmark
     cg_runs = []
     for i in range(a.cg_starts):
         t0 = time.time()
-        psi_i, e_i, res_i, it_i = minimize_cg(random_start_cg(i, a.omega), a.omega)
+        psi_i, e_i, res_i, it_i = minimize_cg(random_start_cg(i, a.omega), a.omega, max_iter=a.cg_max_iter)
         dt = time.time() - t0
-        _, nv_i, _, _, _, _ = suite.score_psi(psi_i, a.omega)
-        cg_runs.append({'start': i, 'energy': e_i, 'n_vortices': nv_i, 'res': res_i, 'iters': it_i, 'seconds': dt})
-        print(f'[CG start {i}] E={e_i:.5f}  N={nv_i}  iters={it_i}  {dt:.1f} s', flush=True)
+        _, nv_i, _, _, _, _ = suite.score_psi(psi_i, a.omega, n=a.score_n)
+        conv = bool(res_i < 1e-5)
+        cg_runs.append({'start': i, 'energy': e_i, 'n_vortices': nv_i, 'res': res_i,
+                        'iters': it_i, 'converged': conv, 'seconds': dt})
+        print(f'[CG start {i}] E={e_i:.5f}  N={nv_i}  res={res_i:.1e}  iters={it_i}  {dt:.1f} s', flush=True)
     best_cg_e = min(r['energy'] for r in cg_runs)
-    cg_succ = sum(r['energy'] <= best_cg_e * 1.001 for r in cg_runs)
+    cg_ref_e = indep_ref_e if indep_ref_e is not None else best_cg_e
+    cg_succ = sum(r['energy'] <= cg_ref_e * 1.001 for r in cg_runs)
+    cg_conv = sum(r['converged'] for r in cg_runs)
 
     # 2. Blind VortexNet scan + Hybrid CG polish on best VortexNet
     torch.manual_seed(a.seed)
@@ -202,28 +242,36 @@ def main():
         model = train_vortex_hard(n_v, a, device)
         dt_nn = time.time() - t0
         t_nn_total += dt_nn
-        psi_nn = eval_grid_psi(model, device)
+        psi_nn = eval_grid_psi(model, device, n=a.score_n)
         e_nn = energy_cg(psi_nn, a.omega)
-        _, nv_nn, _, _, _, _ = suite.score_psi(psi_nn, a.omega)
+        _, nv_nn, _, _, _, _ = suite.score_psi(psi_nn, a.omega, n=a.score_n)
         nn_candidates.append((e_nn, n_v, nv_nn, dt_nn, psi_nn))
         print(f'[VortexNet N={n_v}] E={e_nn:.5f}  nv={nv_nn}  {dt_nn:.1f} s', flush=True)
 
     best_nn = min(nn_candidates, key=lambda t: t[0])
     t0 = time.time()
-    psi_hyb, e_hyb, res_hyb, it_hyb = minimize_cg(best_nn[4], a.omega)
+    psi_hyb, e_hyb, res_hyb, it_hyb = minimize_cg(best_nn[4], a.omega, max_iter=a.cg_max_iter)
     dt_polish = time.time() - t0
-    _, nv_hyb, _, _, _, _ = suite.score_psi(psi_hyb, a.omega)
+    _, nv_hyb, _, rho_hyb, _, _ = suite.score_psi(psi_hyb, a.omega, n=a.score_n)
+    edge_rho = float(max(rho_hyb[0, :].max(), rho_hyb[-1, :].max(), rho_hyb[:, 0].max(), rho_hyb[:, -1].max()) / rho_hyb.max())
 
-    ref_e = min(best_cg_e, e_hyb)
+    # Never define the reference using e_hyb when an independent reference exists
+    ref_e = indep_ref_e if indep_ref_e is not None else best_cg_e
     out = {
         'omega': a.omega,
         'beta': a.beta,
         'gamma_y': a.gamma_y,
         'lambda4': a.lambda4,
+        'box_L': a.inter,
+        'score_n': int(a.score_n),
+        'edge_density_frac': edge_rho,
         'no_ellip': a.no_ellip,
         'seed': a.seed,
+        'ref_energy': float(ref_e),
+        'ref_is_independent': indep_ref_e is not None,
         'cg_best_energy': float(best_cg_e),
         'cg_success_rate': float(cg_succ / max(len(cg_runs), 1)),
+        'cg_converged_rate': float(cg_conv / max(len(cg_runs), 1)),
         'cg_mean_seconds': float(np.mean([r['seconds'] for r in cg_runs])),
         'cg_mean_iters': float(np.mean([r['iters'] for r in cg_runs])),
         'vortex_best_N': int(best_nn[1]),
@@ -235,15 +283,16 @@ def main():
         'hybrid_gap_percent': float(100 * (e_hyb - ref_e) / ref_e),
         'hybrid_nv': int(nv_hyb),
         'hybrid_cg_iters': int(it_hyb),
+        'hybrid_converged': bool(res_hyb < 1e-5),
         'hybrid_polish_seconds': float(dt_polish),
         'hybrid_total_seconds': float(t_nn_total + dt_polish),
     }
-    tag = f"om{a.omega:.2f}_b{a.beta:g}_g{a.gamma_y:g}_l4{a.lambda4:g}_s{a.seed}" + ("_noell" if a.no_ellip else "")
-    with open(os.path.join(a.out_dir, f'hybrid_{tag}.json'), 'w') as f:
+    with open(out_json, 'w') as f:
         json.dump(out, f, indent=1)
-    print(f"\n[SUMMARY {tag}] CG_succ={cg_succ}/{len(cg_runs)} ({out['cg_mean_iters']:.0f} iters) | "
-          f"NN gap={out['vortex_gap_percent']:.3f}% | Hybrid gap={out['hybrid_gap_percent']:.4f}% "
-          f"in {it_hyb} CG polish iters ({dt_polish:.1f} s)", flush=True)
+    print(f"\n[SUMMARY {tag}] CG_succ={cg_succ}/{len(cg_runs)} (conv {cg_conv}/{len(cg_runs)}, {out['cg_mean_iters']:.0f} iters) | "
+          f"NN gap={out['vortex_gap_percent']:.3f}% ({t_nn_total:.1f}s) | "
+          f"Hybrid gap={out['hybrid_gap_percent']:.4f}% ({it_hyb} CG iters, polish {dt_polish:.1f}s, total {t_nn_total + dt_polish:.1f}s) | "
+          f"indep_ref={out['ref_is_independent']}", flush=True)
 
 
 if __name__ == '__main__':

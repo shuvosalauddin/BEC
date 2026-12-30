@@ -353,7 +353,9 @@ def main():
     optimizer = torch.optim.Adam(model.parameters(), lr=params["lr"])
     scheduler = StepLR(optimizer, step_size=params["step_size"], gamma=params["gamma"])
 
+    t_run_start = time.time()
     final_energy, history = train(model, device, params, optimizer, scheduler, 1, args.steps)
+    train_seconds = float(time.time() - t_run_start)
 
     torch.save(model, os.path.join(DATA_DIR, f'model_{RUN_TAG}.pkl'))
     n_vortices, centers = count_vortices(model, params)
@@ -364,7 +366,8 @@ def main():
                         x=x, y=y, density=density)
     result = {"omega": args.omega, "vra": args.vra, "seed": args.seed, "nx": args.nx,
               "steps": args.steps, "beta": args.beta, "energy": final_energy,
-              "n_vortices": n_vortices, "centers": centers, "history": history}
+              "n_vortices": n_vortices, "centers": centers, "history": history,
+              "seconds": train_seconds}
     with open(os.path.join(DATA_DIR, f'result_{RUN_TAG}.json'), 'w') as f:
         json.dump(result, f)
     print(f"[{RUN_TAG}] final_energy={final_energy:.6e}  n_vortices={n_vortices}  centers={centers}")

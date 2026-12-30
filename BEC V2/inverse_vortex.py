@@ -6,8 +6,12 @@ Why this matters:
   is a forward solver and cannot infer unknown (Omega, beta) or hidden phase from
   density images alone. We minimize:
       L = w_data * || rho_pred - rho_obs ||^2 + w_pde * || (H(Omega, beta) - mu) psi ||^2
-  Minimizing the eigenvalue PDE residual (instead of energy) is bounded below by 0
-  and uniquely identifies (Omega, beta) and vortex chirality (+1 vs -1).
+  Note on identifiability:
+    - The eigenvalue residual ||(H - mu) psi||^2 vanishes for ANY stationary eigenstate
+      (not only the ground state); matching rho_obs selects the target state.
+    - For a real trap V(x, y), (psi, +Omega, beta) and (psi*, -Omega, beta) produce the
+      EXACT same density |psi|^2 and zero PDE residual, so density alone identifies |Omega|
+      and relative vortex structure up to the global chirality / sign(Omega) convention.
 
 Compares VortexNet (exact winding) vs ControlNet (free complex network) vs
 regularized soft winding.
@@ -33,38 +37,61 @@ import suite
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
-def load_or_build_reference(omega, beta, gamma_y, n=128):
+def load_or_build_reference(omega, beta, gamma_y, n=128, L=6.0):
     """Load exact ground state from refwork/*.npy, or compute it if absent."""
     npy = os.path.join(HERE, 'refwork', f'b{beta:g}_g{gamma_y:g}_o{omega:.2f}.npy')
     if os.path.exists(npy):
         psi = np.load(npy)
     else:
         import make_refs  # noqa: E402
-        make_refs.a.beta = beta
-        make_refs.a.gamma_y = gamma_y
-        make_refs.V = 0.5 * (make_refs.X ** 2 + (gamma_y * make_refs.Y) ** 2)
-        best_e, psi = 1e9, None
-        for i in range(6):
-            p_i, e_i, _, _ = make_refs.minimize(make_refs.start(i, omega), omega)
-            if e_i < best_e:
-                best_e, psi = e_i, p_i
-    h = 2 * suite.L / n
+        psi, _, _ = make_refs.solve_reference(omega, beta, gamma_y=gamma_y, n=n, inter=L, starts=8)
+    h = 2.0 * L / n
     psi = psi / np.sqrt(np.sum(np.abs(psi) ** 2) * h * h)
     return psi
 
 
-def make_noisy_density_observation(psi_ref, noise_level, seed, obs_nx=64):
-    """Simulate a noisy, finite-resolution density measurement |psi|^2 (no phase)."""
+def make_noisy_density_observation(psi_ref, noise_level, seed, obs_nx=64, L=6.0, clip_noise=False):
+    """Simulate a noisy, finite-resolution density measurement |psi|^2 (no phase).
+
+    Uses the exact periodic FFT grid [-L, L - h] on both fine and coarse grids so
+    there is no coordinate shift between rho_obs and the training grid.
+    Noise is left unclipped by default so empty exterior pixels keep zero mean
+    instead of adding a positive half-normal mass floor that biases beta_hat.
+    """
     rng = np.random.default_rng(seed + 9000)
+    n_fine = psi_ref.shape[0]
     rho_fine = np.abs(psi_ref) ** 2
-    t_rho = torch.from_numpy(rho_fine)[None, None, :, :].float()
-    rho_obs = F.interpolate(t_rho, size=(obs_nx, obs_nx), mode='bilinear', align_corners=True)[0, 0].numpy()
+    stride = n_fine // obs_nx if (n_fine % obs_nx == 0) else 0
+    if stride > 0:
+        # Exact subsampling on the matching periodic grid [-L, L - h]
+        rho_obs = rho_fine[::stride, ::stride].astype(np.float64)
+    else:
+        x_fine = -L + (2.0 * L / n_fine) * np.arange(n_fine)
+        x_obs = -L + (2.0 * L / obs_nx) * np.arange(obs_nx)
+        from scipy.interpolate import RegularGridInterpolator
+        interp = RegularGridInterpolator((x_fine, x_fine), rho_fine, bounds_error=False, fill_value=0.0)
+        Y_obs, X_obs = np.meshgrid(x_obs, x_obs, indexing='ij')
+        rho_obs = interp(np.stack([Y_obs, X_obs], axis=-1))
+    h = 2.0 * L / obs_nx
+    rho_obs = rho_obs / (np.sum(rho_obs) * h * h)
     if noise_level > 0:
         rho_obs = rho_obs + rng.normal(0.0, noise_level * rho_obs.max(), size=rho_obs.shape)
-    rho_obs = np.clip(rho_obs, 0.0, None)
-    h = 2 * suite.L / (obs_nx - 1)
-    rho_obs = rho_obs / (np.sum(rho_obs) * h * h)
+    if clip_noise:
+        rho_obs = np.clip(rho_obs, 0.0, None)
+        rho_obs = rho_obs / (np.sum(rho_obs) * h * h)
     return rho_obs
+
+
+def estimate_cloud_radius(rho_obs, obs_nx, L=6.0):
+    """Blind estimate of condensate radius from rho_obs alone (does NOT leak true beta)."""
+    h = 2.0 * L / obs_nx
+    g = -L + h * np.arange(obs_nx)
+    Y, X = np.meshgrid(g, g, indexing='ij')
+    r = np.hypot(X, Y)
+    mask = rho_obs > 0.1 * rho_obs.max()
+    if np.any(mask):
+        return float(np.percentile(r[mask], 95))
+    return 2.5
 
 
 def estimate_vortex_count_from_density(rho_obs):
@@ -100,10 +127,11 @@ def gpe_pde_residual(model, xy, h, omega_t, beta_t, gamma_y):
     return res_sq, rho, mu
 
 
-def train_inverse(model, rho_obs_np, omega_init, beta_init, a, device):
+def train_inverse(model, rho_obs_np, omega_init, beta_init, r_est, a, device):
     obs_nx = rho_obs_np.shape[0]
-    h = 2 * suite.L / (obs_nx - 1)
-    g = torch.linspace(-suite.L, suite.L, obs_nx, device=device)
+    h = 2.0 * suite.L / obs_nx
+    # Exact matching periodic grid [-L, L - h] used by make_noisy_density_observation
+    g = -suite.L + h * torch.arange(obs_nx, device=device, dtype=torch.float32)
     Y, X = torch.meshgrid(g, g, indexing='ij')
     xy = torch.stack([X.ravel(), Y.ravel()], dim=1).requires_grad_(True)
     rho_obs = torch.tensor(rho_obs_np.ravel(), dtype=torch.float32, device=device)
@@ -122,11 +150,14 @@ def train_inverse(model, rho_obs_np, omega_init, beta_init, a, device):
     opt = torch.optim.Adam(groups)
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=max(a.steps, 1), eta_min=a.lr * 0.05)
 
+    def map_omega(raw):
+        return 0.99 * torch.tanh(raw) if a.allow_signed_omega else 0.99 * torch.sigmoid(raw)
+
     warmup = int(0.25 * a.steps)
+    loop_radius = 0.8 * r_est
     for step in range(a.steps):
         opt.zero_grad()
-        # Keep physical bounds: omega in (0, 0.99), beta > 0
-        om_eff = 0.99 * torch.sigmoid(omega_hat) if not a.known_params else torch.tensor(a.omega, device=device)
+        om_eff = map_omega(omega_hat) if not a.known_params else torch.tensor(a.omega, device=device)
         beta_eff = torch.exp(log_beta_hat) if not a.known_params else torch.tensor(a.beta, device=device)
 
         pde_res, rho_pred, _ = gpe_pde_residual(model, xy, h, om_eff, beta_eff, a.gamma_y)
@@ -143,8 +174,11 @@ def train_inverse(model, rho_obs_np, omega_init, beta_init, a, device):
 
         loss = a.w_data * data_loss + w_pde * pde_res
         if a.method == 'soft':
-            circ = suite.circulation(model, 0.0, 0.8 * suite.r_cloud(float(om_eff.detach())), device, eps=1e-2)
-            loss = loss + 0.5 * (circ - a.soft_n) ** 2
+            with torch.no_grad():
+                u_g, v_g = model(xy.detach(), 0.0)
+                psi_norm = float(torch.sqrt((u_g ** 2 + v_g ** 2).sum() * h * h).clamp(min=1e-6).item())
+            circ = suite.circulation(model, 0.0, loop_radius, device, eps=a.soft_eps, norm_scale=psi_norm)
+            loss = loss + a.soft_weight * (circ - a.soft_n) ** 2
 
         loss.backward()
         opt.step()
@@ -153,7 +187,7 @@ def train_inverse(model, rho_obs_np, omega_init, beta_init, a, device):
             print(f'  step {step:5d}  data={data_loss.item():.4f}  pde={pde_res.item():.4f}  '
                   f'om={om_eff.item():.3f}  beta={beta_eff.item():.1f}', flush=True)
 
-    om_final = float((0.99 * torch.sigmoid(omega_hat)).item()) if not a.known_params else a.omega
+    om_final = float(map_omega(omega_hat).item()) if not a.known_params else a.omega
     beta_final = float(torch.exp(log_beta_hat).item()) if not a.known_params else a.beta
     return om_final, beta_final, float(data_loss.item()), float(pde_res.item())
 
@@ -167,8 +201,16 @@ def score_inverse(model, psi_ref, omega_true, beta_true, om_hat, beta_hat, devic
 
     density_rel_l2 = float(np.linalg.norm(rho_pred - rho_ref) / np.linalg.norm(rho_ref))
     overlap = abs(np.vdot(psi_ref, psi_pred) * dA)
+    overlap_conj = abs(np.vdot(psi_ref, np.conj(psi_pred)) * dA)
     psi_rel_l2 = float(np.sqrt(max(0.0, 2.0 - 2.0 * overlap)))
-    ref = suite.ref_for(omega_true) if os.path.exists(os.path.join(HERE, 'refs.json')) else None
+    psi_rel_l2_conj = float(np.sqrt(max(0.0, 2.0 - 2.0 * max(overlap, overlap_conj))))
+
+    ref = None
+    refs_path = os.path.join(HERE, 'refs.json')
+    if os.path.exists(refs_path):
+        refs = json.load(open(refs_path))
+        key = f"b{suite.BETA:g}_g{suite.GAMMA_Y:g}_o{omega_true:.2f}"
+        ref = refs.get(key)
     gap = 100 * (energy - ref['energy']) / ref['energy'] if ref else float('nan')
 
     return {
@@ -178,6 +220,7 @@ def score_inverse(model, psi_ref, omega_true, beta_true, om_hat, beta_hat, devic
         'ref_N': int(ref['N']) if ref else None,
         'density_rel_l2': density_rel_l2,
         'psi_rel_l2': psi_rel_l2,
+        'psi_rel_l2_conj': psi_rel_l2_conj,
         'omega_true': float(omega_true),
         'omega_hat': float(om_hat),
         'omega_abs_err': float(abs(om_hat - omega_true)),
@@ -220,10 +263,13 @@ def main():
     p.add_argument('--omega', type=float, default=0.80)
     p.add_argument('--beta', type=float, default=100.0)
     p.add_argument('--gamma-y', type=float, default=1.0)
+    p.add_argument('--inter', type=float, default=6.0, help='half-width L of the box [-L, L]^2')
     p.add_argument('--omega-init', type=float, default=0.60, help='initial guess for unknown Omega')
     p.add_argument('--beta-init', type=float, default=60.0, help='initial guess for unknown beta')
     p.add_argument('--known-params', action='store_true', help='if set, fix Omega and beta to true values')
+    p.add_argument('--allow-signed-omega', action='store_true', help='allow Omega in (-0.99, 0.99) via tanh')
     p.add_argument('--noise-level', type=float, default=0.03)
+    p.add_argument('--clip-noise', action='store_true', help='clip negative noise to zero (off by default to avoid mass bias)')
     p.add_argument('--obs-nx', type=int, default=64)
     p.add_argument('--N', type=int, default=0, help='vortex count for VortexNet (0 = blind density hole estimate)')
     p.add_argument('--steps', type=int, default=3001)
@@ -232,52 +278,69 @@ def main():
     p.add_argument('--param-lr', type=float, default=0.01)
     p.add_argument('--w-data', type=float, default=10.0)
     p.add_argument('--w-pde', type=float, default=1.0)
+    p.add_argument('--soft-weight', type=float, default=0.5)
+    p.add_argument('--soft-eps', type=float, default=1e-5)
     p.add_argument('--seed', type=int, default=161)
     p.add_argument('--out-dir', default=os.path.join(HERE, 'outputs', 'q1_inverse'))
     a = p.parse_args()
 
     suite.BETA = a.beta
     suite.GAMMA_Y = a.gamma_y
+    suite.L = a.inter
     os.makedirs(a.out_dir, exist_ok=True)
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
 
-    psi_ref = load_or_build_reference(a.omega, a.beta, a.gamma_y)
-    rho_obs = make_noisy_density_observation(psi_ref, a.noise_level, a.seed, obs_nx=a.obs_nx)
+    psi_ref = load_or_build_reference(a.omega, a.beta, a.gamma_y, L=a.inter)
+    rho_obs = make_noisy_density_observation(
+        psi_ref, a.noise_level, a.seed, obs_nx=a.obs_nx, L=a.inter, clip_noise=a.clip_noise
+    )
     n_est = a.N if a.N > 0 else estimate_vortex_count_from_density(rho_obs)
+    r_est = estimate_cloud_radius(rho_obs, a.obs_nx, L=a.inter)
     a.soft_n = n_est
-    print(f'Reference: omega={a.omega}, beta={a.beta} | Blind density-hole N estimate = {n_est}', flush=True)
+    print(f'Reference: omega={a.omega}, beta={a.beta} | Blind N={n_est}, r_est={r_est:.2f} '
+          f'(no beta leak, clip_noise={a.clip_noise})', flush=True)
 
-    # Convert omega_init in (0, 0.99) to logit for sigmoid parameterization
-    om_init_logit = float(np.log((a.omega_init / 0.99) / (1.0 - a.omega_init / 0.99)))
+    # Convert omega_init to raw parameter for tanh/sigmoid parameterization
+    if a.allow_signed_omega:
+        om_init_raw = float(np.arctanh(np.clip(a.omega_init / 0.99, -0.999, 0.999)))
+    else:
+        om_init_raw = float(np.log((a.omega_init / 0.99) / (1.0 - a.omega_init / 0.99)))
 
     psi_preds = {}
     for method in a.methods:
         a.method = method
         name = f"inv_{method}_om{a.omega:.2f}_b{a.beta:g}_s{a.seed}_n{a.noise_level:g}_st{a.steps}"
         out_json = os.path.join(a.out_dir, name + '.json')
+        if os.path.exists(out_json):
+            res = json.load(open(out_json))
+            print(f'already done: {out_json}', flush=True)
+            continue
         print(f'\n[{name}] on {device}', flush=True)
         torch.manual_seed(a.seed)
         np.random.seed(a.seed)
 
         if method == 'vortex':
-            model = suite.VortexNet(n_est, init_radius=0.65 * suite.r_cloud(a.omega_init), spread=True).to(device)
+            model = suite.VortexNet(n_est, init_radius=0.65 * r_est, spread=True).to(device)
         else:
             model = suite.ControlNet().to(device)
 
         t0 = time.time()
-        om_hat, beta_hat, d_loss, p_loss = train_inverse(model, rho_obs, om_init_logit, a.beta_init, a, device)
+        om_hat, beta_hat, d_loss, p_loss = train_inverse(model, rho_obs, om_init_raw, a.beta_init, r_est, a, device)
         secs = time.time() - t0
         res, psi_p = score_inverse(model, psi_ref, a.omega, a.beta, om_hat, beta_hat, device)
         res.update({'method': method, 'seed': a.seed, 'noise_level': a.noise_level,
-                    'n_est': n_est, 'seconds': float(secs), 'final_data_loss': d_loss,
+                    'n_est': n_est, 'r_est': r_est, 'clip_noise': a.clip_noise,
+                    'seconds': float(secs), 'final_data_loss': d_loss,
                     'final_pde_loss': p_loss})
         with open(out_json, 'w') as f:
             json.dump(res, f, indent=1)
         psi_preds[method] = (res, psi_p)
-        print(f"  psi_L2={res['psi_rel_l2']:.4f}  rho_L2={res['density_rel_l2']:.4f}  "
-              f"N={res['n_vortices']}/{res['ref_N']}  om_hat={om_hat:.3f}  beta_hat={beta_hat:.1f}  {secs:.0f} s", flush=True)
+        print(f"  psi_L2={res['psi_rel_l2']:.4f} (conj={res['psi_rel_l2_conj']:.4f})  "
+              f"rho_L2={res['density_rel_l2']:.4f}  N={res['n_vortices']}/{res['ref_N']}  "
+              f"om_hat={om_hat:.3f}  beta_hat={beta_hat:.1f}  {secs:.0f} s", flush=True)
 
-    plot_inverse(psi_ref, rho_obs, psi_preds, a.out_dir, f"om{a.omega:.2f}_s{a.seed}_st{a.steps}")
+    if psi_preds:
+        plot_inverse(psi_ref, rho_obs, psi_preds, a.out_dir, f"om{a.omega:.2f}_s{a.seed}_st{a.steps}")
 
 
 if __name__ == '__main__':
