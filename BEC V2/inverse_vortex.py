@@ -20,6 +20,7 @@ import os
 os.environ.setdefault("KMP_DUPLICATE_LIB_OK", "TRUE")
 
 import argparse
+import hashlib
 import json
 import time
 
@@ -38,15 +39,45 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 
 
 def load_or_build_reference(omega, beta, gamma_y, n=128, L=6.0):
-    """Load exact ground state from refwork/*.npy, or compute it if absent."""
-    npy = os.path.join(HERE, 'refwork', f'b{beta:g}_g{gamma_y:g}_o{omega:.2f}.npy')
+    """Load a reference keyed by its physical parameters, box, and grid."""
+    import make_refs
+
+    if n < 2 or not np.isfinite(L) or L <= 0:
+        raise ValueError('reference grid requires n >= 2 and a finite positive box half-width')
+
+    key = make_refs.ref_key(beta, gamma_y, omega, L, n)
+    cache_dir = os.path.join(HERE, 'refwork2')
+    npy = os.path.join(cache_dir, key + '.npy')
     if os.path.exists(npy):
         psi = np.load(npy)
+    elif n == 128 and L == 6.0:
+        # Legacy arrays were generated on the original [-6, 6], 128-point grid.
+        legacy = os.path.join(HERE, 'refwork', f'b{beta:g}_g{gamma_y:g}_o{omega:.2f}.npy')
+        if os.path.exists(legacy):
+            psi = np.load(legacy)
+        else:
+            psi, _, _ = make_refs.solve_reference(
+                omega, beta, gamma_y=gamma_y, n=n, inter=L, starts=8
+            )
+            os.makedirs(cache_dir, exist_ok=True)
+            make_refs.atomic_save(npy, psi)
     else:
-        import make_refs  # noqa: E402
-        psi, _, _ = make_refs.solve_reference(omega, beta, gamma_y=gamma_y, n=n, inter=L, starts=8)
+        psi, _, _ = make_refs.solve_reference(
+            omega, beta, gamma_y=gamma_y, n=n, inter=L, starts=8
+        )
+        os.makedirs(cache_dir, exist_ok=True)
+        make_refs.atomic_save(npy, psi)
+
+    psi = np.asarray(psi)
+    if psi.shape != (n, n):
+        raise ValueError(f'reference {key} has shape {psi.shape}; expected {(n, n)}')
+    if not np.isfinite(psi).all():
+        raise ValueError(f'reference {key} contains non-finite values')
     h = 2.0 * L / n
-    psi = psi / np.sqrt(np.sum(np.abs(psi) ** 2) * h * h)
+    norm = np.sqrt(np.sum(np.abs(psi) ** 2) * h * h)
+    if not np.isfinite(norm) or norm <= 0:
+        raise ValueError(f'reference {key} has an invalid norm')
+    psi = psi / norm
     return psi
 
 
@@ -192,12 +223,18 @@ def train_inverse(model, rho_obs_np, omega_init, beta_init, r_est, a, device):
     return om_final, beta_final, float(data_loss.item()), float(pde_res.item())
 
 
-def score_inverse(model, psi_ref, omega_true, beta_true, om_hat, beta_hat, device, n=128):
-    energy, count, g, rho_pred, centers, psi_pred = suite.evaluate(model, omega_true, 0.0, device, n=n)
+def score_inverse(model, psi_ref, omega_true, beta_true, om_hat, beta_hat, device, n=None):
+    n = psi_ref.shape[0] if n is None else n
+    if psi_ref.shape != (n, n):
+        raise ValueError(f'reference shape {psi_ref.shape} does not match scoring grid {(n, n)}')
+
+    energy, count, _, rho_pred, centers, psi_pred = suite.evaluate(
+        model, omega_true, 0.0, device, n=n
+    )
+    ref_energy, ref_count, _, rho_ref, _, _ = suite.score_psi(psi_ref, omega_true, n=n)
     h = 2 * suite.L / n
     dA = h * h
     psi_pred = psi_pred / np.sqrt(np.sum(np.abs(psi_pred) ** 2) * dA)
-    rho_ref = np.abs(psi_ref) ** 2
 
     density_rel_l2 = float(np.linalg.norm(rho_pred - rho_ref) / np.linalg.norm(rho_ref))
     overlap = abs(np.vdot(psi_ref, psi_pred) * dA)
@@ -205,19 +242,14 @@ def score_inverse(model, psi_ref, omega_true, beta_true, om_hat, beta_hat, devic
     psi_rel_l2 = float(np.sqrt(max(0.0, 2.0 - 2.0 * overlap)))
     psi_rel_l2_conj = float(np.sqrt(max(0.0, 2.0 - 2.0 * max(overlap, overlap_conj))))
 
-    ref = None
-    refs_path = os.path.join(HERE, 'refs.json')
-    if os.path.exists(refs_path):
-        refs = json.load(open(refs_path))
-        key = f"b{suite.BETA:g}_g{suite.GAMMA_Y:g}_o{omega_true:.2f}"
-        ref = refs.get(key)
-    gap = 100 * (energy - ref['energy']) / ref['energy'] if ref else float('nan')
+    gap = 100 * (energy - ref_energy) / ref_energy
 
     return {
         'energy': float(energy),
+        'ref_energy': float(ref_energy),
         'gap_percent': float(gap),
         'n_vortices': int(count),
-        'ref_N': int(ref['N']) if ref else None,
+        'ref_N': int(ref_count),
         'density_rel_l2': density_rel_l2,
         'psi_rel_l2': psi_rel_l2,
         'psi_rel_l2_conj': psi_rel_l2_conj,
@@ -227,8 +259,65 @@ def score_inverse(model, psi_ref, omega_true, beta_true, om_hat, beta_hat, devic
         'beta_true': float(beta_true),
         'beta_hat': float(beta_hat),
         'beta_rel_err': float(abs(beta_hat - beta_true) / beta_true),
+        'box_L': float(suite.L),
+        'grid_n': int(n),
+        'score_n': int(n),
         'centers': centers,
     }, psi_pred
+
+
+def file_sha256(path):
+    digest = hashlib.sha256()
+    with open(path, 'rb') as f:
+        for block in iter(lambda: f.read(1024 * 1024), b''):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def run_config(a, method, n_est, r_est, device, psi_ref):
+    """Return all settings that can affect an inverse result or its scoring."""
+    device_name = torch.cuda.get_device_name(device) if device.type == 'cuda' else 'cpu'
+    return {
+        'schema_version': 2,
+        'method': method,
+        'methods': list(a.methods),
+        'omega': a.omega,
+        'beta': a.beta,
+        'gamma_y': a.gamma_y,
+        'box_L': a.inter,
+        'reference_n': a.ref_n,
+        'omega_init': a.omega_init,
+        'beta_init': a.beta_init,
+        'known_params': a.known_params,
+        'allow_signed_omega': a.allow_signed_omega,
+        'noise_level': a.noise_level,
+        'clip_noise': a.clip_noise,
+        'obs_nx': a.obs_nx,
+        'N': a.N,
+        'n_est': n_est,
+        'r_est': r_est,
+        'steps': a.steps,
+        'lr': a.lr,
+        'pos_lr': a.pos_lr,
+        'param_lr': a.param_lr,
+        'w_data': a.w_data,
+        'w_pde': a.w_pde,
+        'soft_weight': a.soft_weight,
+        'soft_eps': a.soft_eps,
+        'seed': a.seed,
+        'reference_sha256': hashlib.sha256(psi_ref.tobytes()).hexdigest(),
+        'inverse_code_sha256': file_sha256(__file__),
+        'suite_code_sha256': file_sha256(suite.__file__),
+        'torch_version': torch.__version__,
+        'numpy_version': np.__version__,
+        'device': str(device),
+        'device_name': device_name,
+    }
+
+
+def config_tag(config):
+    serialized = json.dumps(config, sort_keys=True, separators=(',', ':')).encode('utf-8')
+    return hashlib.sha256(serialized).hexdigest()[:12]
 
 
 def plot_inverse(psi_ref, rho_obs, psi_preds, out_dir, tag):
@@ -264,6 +353,7 @@ def main():
     p.add_argument('--beta', type=float, default=100.0)
     p.add_argument('--gamma-y', type=float, default=1.0)
     p.add_argument('--inter', type=float, default=6.0, help='half-width L of the box [-L, L]^2')
+    p.add_argument('--ref-n', type=int, default=128, help='grid size of the reference state')
     p.add_argument('--omega-init', type=float, default=0.60, help='initial guess for unknown Omega')
     p.add_argument('--beta-init', type=float, default=60.0, help='initial guess for unknown beta')
     p.add_argument('--known-params', action='store_true', help='if set, fix Omega and beta to true values')
@@ -290,7 +380,7 @@ def main():
     os.makedirs(a.out_dir, exist_ok=True)
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
 
-    psi_ref = load_or_build_reference(a.omega, a.beta, a.gamma_y, L=a.inter)
+    psi_ref = load_or_build_reference(a.omega, a.beta, a.gamma_y, n=a.ref_n, L=a.inter)
     rho_obs = make_noisy_density_observation(
         psi_ref, a.noise_level, a.seed, obs_nx=a.obs_nx, L=a.inter, clip_noise=a.clip_noise
     )
@@ -309,10 +399,24 @@ def main():
     psi_preds = {}
     for method in a.methods:
         a.method = method
-        name = f"inv_{method}_om{a.omega:.2f}_b{a.beta:g}_s{a.seed}_n{a.noise_level:g}_st{a.steps}"
+        config = run_config(a, method, n_est, r_est, device, psi_ref)
+        tag = config_tag(config)
+        name = (f"inv_{method}_om{a.omega:.2f}_b{a.beta:g}_g{a.gamma_y:g}"
+                f"_L{a.inter:g}_n{a.ref_n}_obs{a.obs_nx}_s{a.seed}"
+                f"_noise{a.noise_level:g}_st{a.steps}_cfg{tag}")
         out_json = os.path.join(a.out_dir, name + '.json')
+        psi_path = os.path.join(a.out_dir, name + '_psi.npy')
         if os.path.exists(out_json):
-            res = json.load(open(out_json))
+            with open(out_json) as f:
+                res = json.load(f)
+            if res.get('config') != config:
+                raise RuntimeError(f'cached result configuration mismatch: {out_json}')
+            if not os.path.exists(psi_path):
+                raise RuntimeError(f'cached prediction is missing: {psi_path}')
+            psi_pred = np.load(psi_path)
+            if psi_pred.shape != psi_ref.shape:
+                raise RuntimeError(f'cached prediction has shape {psi_pred.shape}; expected {psi_ref.shape}')
+            psi_preds[method] = (res, psi_pred)
             print(f'already done: {out_json}', flush=True)
             continue
         print(f'\n[{name}] on {device}', flush=True)
@@ -327,11 +431,16 @@ def main():
         t0 = time.time()
         om_hat, beta_hat, d_loss, p_loss = train_inverse(model, rho_obs, om_init_raw, a.beta_init, r_est, a, device)
         secs = time.time() - t0
-        res, psi_p = score_inverse(model, psi_ref, a.omega, a.beta, om_hat, beta_hat, device)
+        res, psi_p = score_inverse(
+            model, psi_ref, a.omega, a.beta, om_hat, beta_hat, device, n=a.ref_n
+        )
         res.update({'method': method, 'seed': a.seed, 'noise_level': a.noise_level,
                     'n_est': n_est, 'r_est': r_est, 'clip_noise': a.clip_noise,
-                    'seconds': float(secs), 'final_data_loss': d_loss,
+                    'config': config, 'seconds': float(secs), 'final_data_loss': d_loss,
                     'final_pde_loss': p_loss})
+        with open(psi_path + '.tmp', 'wb') as f:
+            np.save(f, psi_p)
+        os.replace(psi_path + '.tmp', psi_path)
         with open(out_json, 'w') as f:
             json.dump(res, f, indent=1)
         psi_preds[method] = (res, psi_p)
@@ -340,7 +449,11 @@ def main():
               f"om_hat={om_hat:.3f}  beta_hat={beta_hat:.1f}  {secs:.0f} s", flush=True)
 
     if psi_preds:
-        plot_inverse(psi_ref, rho_obs, psi_preds, a.out_dir, f"om{a.omega:.2f}_s{a.seed}_st{a.steps}")
+        plot_config = run_config(a, 'plot', n_est, r_est, device, psi_ref)
+        plot_inverse(
+            psi_ref, rho_obs, psi_preds, a.out_dir,
+            f"om{a.omega:.2f}_s{a.seed}_cfg{config_tag(plot_config)}"
+        )
 
 
 if __name__ == '__main__':

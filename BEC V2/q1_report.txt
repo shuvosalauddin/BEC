@@ -1,52 +1,251 @@
 ==============================================================================
 PART A: FIXED BASELINES, COMPUTE-MATCHED VRA, AND PRECISION
 ==============================================================================
+EDGE WARN ansatz/vortexcheap_om0.90_seed161_N12_st800+2500_nx64_sf_rs_pl150_f64.json: edge_density_frac=1.31e-03 > 1e-4
+EDGE WARN ansatz/vortexcheap_om0.90_seed162_N12_st800+2500_nx64_sf_rs_pl150_f64.json: edge_density_frac=1.58e-03 > 1e-4
+EDGE WARN ansatz/vortexcheap_om0.90_seed163_N13_st800+2500_nx64_sf_rs_pl150_f64.json: edge_density_frac=1.59e-03 > 1e-4
+EDGE WARN ansatz/vortexcheap_om0.90_seed164_N12_st800+2500_nx64_sf_rs_pl150_f64.json: edge_density_frac=1.84e-03 > 1e-4
+EDGE WARN ansatz/vortexcheap_om0.90_seed165_N13_st800+2500_nx64_sf_rs_pl150_f64.json: edge_density_frac=1.48e-03 > 1e-4
+EDGE WARN ansatz/vortexcheap_om0.90_seed166_N13_st800+2500_nx64_sf_rs_pl150_f64.json: edge_density_frac=1.13e-03 > 1e-4
+EDGE WARN ansatz/vortexcheap_om0.90_seed167_N12_st800+2500_nx64_sf_rs_pl150_f64.json: edge_density_frac=1.52e-03 > 1e-4
+EDGE WARN ansatz/vortexcheap_om0.90_seed168_N13_st800+2500_nx64_sf_rs_pl150_f64.json: edge_density_frac=1.61e-03 > 1e-4
+EDGE WARN ansatz/vortexcheap_om0.90_seed169_N12_st800+2500_nx64_sf_rs_pl150_f64.json: edge_density_frac=1.17e-03 > 1e-4
+EDGE WARN ansatz/vortexcheap_om0.90_seed170_N12_st800+2500_nx64_sf_rs_pl150_f64.json: edge_density_frac=1.35e-03 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.80_seed161_N3_st800_nx64_sf_rs_f64.json: edge_density_frac=1.65e-04 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.80_seed165_N3_st800_nx64_sf_rs_f64.json: edge_density_frac=1.18e-04 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed161_N10_st800_nx64_sf_rs_f64.json: edge_density_frac=2.15e-04 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed161_N11_st800_nx64_sf_rs_f64.json: edge_density_frac=6.19e-04 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed161_N12_st800_nx64_sf_rs_f64.json: edge_density_frac=5.62e-04 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed161_N13_st800_nx64_sf_rs_f64.json: edge_density_frac=4.98e-04 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed161_N14_st800_nx64_sf_rs_f64.json: edge_density_frac=2.50e-03 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed161_N5_st800_nx64_sf_rs_f64.json: edge_density_frac=2.36e-02 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed161_N6_st800_nx64_sf_rs_f64.json: edge_density_frac=1.33e-02 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed161_N7_st800_nx64_sf_rs_f64.json: edge_density_frac=3.90e-03 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed161_N9_st800_nx64_sf_rs_f64.json: edge_density_frac=1.01e-03 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed162_N10_st800_nx64_sf_rs_f64.json: edge_density_frac=1.65e-04 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed162_N11_st800_nx64_sf_rs_f64.json: edge_density_frac=3.52e-04 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed162_N12_st800_nx64_sf_rs_f64.json: edge_density_frac=6.94e-04 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed162_N13_st800_nx64_sf_rs_f64.json: edge_density_frac=6.14e-04 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed162_N14_st800_nx64_sf_rs_f64.json: edge_density_frac=2.71e-03 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed162_N5_st800_nx64_sf_rs_f64.json: edge_density_frac=1.45e-02 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed162_N6_st800_nx64_sf_rs_f64.json: edge_density_frac=9.83e-03 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed162_N7_st800_nx64_sf_rs_f64.json: edge_density_frac=1.84e-04 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed163_N10_st800_nx64_sf_rs_f64.json: edge_density_frac=1.76e-04 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed163_N11_st800_nx64_sf_rs_f64.json: edge_density_frac=3.82e-04 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed163_N12_st800_nx64_sf_rs_f64.json: edge_density_frac=4.41e-04 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed163_N13_st800_nx64_sf_rs_f64.json: edge_density_frac=1.39e-03 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed163_N14_st800_nx64_sf_rs_f64.json: edge_density_frac=2.28e-03 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed163_N15_st800_nx64_sf_rs_f64.json: edge_density_frac=3.71e-03 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed163_N5_st800_nx64_sf_rs_f64.json: edge_density_frac=1.87e-02 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed163_N6_st800_nx64_sf_rs_f64.json: edge_density_frac=9.01e-03 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed163_N7_st800_nx64_sf_rs_f64.json: edge_density_frac=1.25e-04 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed163_N9_st800_nx64_sf_rs_f64.json: edge_density_frac=1.17e-04 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed164_N10_st800_nx64_sf_rs_f64.json: edge_density_frac=3.21e-04 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed164_N11_st800_nx64_sf_rs_f64.json: edge_density_frac=8.14e-04 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed164_N12_st800_nx64_sf_rs_f64.json: edge_density_frac=7.82e-04 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed164_N13_st800_nx64_sf_rs_f64.json: edge_density_frac=3.43e-04 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed164_N14_st800_nx64_sf_rs_f64.json: edge_density_frac=6.74e-04 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed164_N5_st800_nx64_sf_rs_f64.json: edge_density_frac=1.84e-02 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed164_N6_st800_nx64_sf_rs_f64.json: edge_density_frac=1.02e-02 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed164_N7_st800_nx64_sf_rs_f64.json: edge_density_frac=3.06e-03 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed165_N10_st800_nx64_sf_rs_f64.json: edge_density_frac=1.66e-04 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed165_N11_st800_nx64_sf_rs_f64.json: edge_density_frac=4.04e-04 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed165_N12_st800_nx64_sf_rs_f64.json: edge_density_frac=1.60e-03 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed165_N13_st800_nx64_sf_rs_f64.json: edge_density_frac=1.85e-03 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed165_N5_st800_nx64_sf_rs_f64.json: edge_density_frac=2.24e-02 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed165_N6_st800_nx64_sf_rs_f64.json: edge_density_frac=1.46e-02 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed165_N7_st800_nx64_sf_rs_f64.json: edge_density_frac=1.14e-03 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed165_N8_st800_nx64_sf_rs_f64.json: edge_density_frac=1.41e-03 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed165_N9_st800_nx64_sf_rs_f64.json: edge_density_frac=5.16e-04 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed166_N11_st800_nx64_sf_rs_f64.json: edge_density_frac=4.83e-04 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed166_N12_st800_nx64_sf_rs_f64.json: edge_density_frac=1.22e-03 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed166_N13_st800_nx64_sf_rs_f64.json: edge_density_frac=9.30e-04 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed166_N14_st800_nx64_sf_rs_f64.json: edge_density_frac=8.05e-04 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed166_N15_st800_nx64_sf_rs_f64.json: edge_density_frac=1.45e-03 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed166_N5_st800_nx64_sf_rs_f64.json: edge_density_frac=1.64e-02 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed166_N6_st800_nx64_sf_rs_f64.json: edge_density_frac=3.69e-03 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed166_N7_st800_nx64_sf_rs_f64.json: edge_density_frac=4.03e-03 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed167_N10_st800_nx64_sf_rs_f64.json: edge_density_frac=2.70e-04 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed167_N11_st800_nx64_sf_rs_f64.json: edge_density_frac=2.36e-04 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed167_N12_st800_nx64_sf_rs_f64.json: edge_density_frac=4.29e-04 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed167_N13_st800_nx64_sf_rs_f64.json: edge_density_frac=3.45e-04 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed167_N14_st800_nx64_sf_rs_f64.json: edge_density_frac=4.45e-03 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed167_N5_st800_nx64_sf_rs_f64.json: edge_density_frac=1.38e-02 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed167_N6_st800_nx64_sf_rs_f64.json: edge_density_frac=5.96e-03 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed167_N7_st800_nx64_sf_rs_f64.json: edge_density_frac=1.28e-04 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed168_N11_st800_nx64_sf_rs_f64.json: edge_density_frac=2.82e-04 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed168_N12_st800_nx64_sf_rs_f64.json: edge_density_frac=1.41e-04 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed168_N13_st800_nx64_sf_rs_f64.json: edge_density_frac=6.81e-04 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed168_N14_st800_nx64_sf_rs_f64.json: edge_density_frac=2.65e-03 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed168_N15_st800_nx64_sf_rs_f64.json: edge_density_frac=5.15e-03 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed168_N5_st800_nx64_sf_rs_f64.json: edge_density_frac=8.52e-03 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed168_N6_st800_nx64_sf_rs_f64.json: edge_density_frac=1.94e-02 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed168_N7_st800_nx64_sf_rs_f64.json: edge_density_frac=4.62e-03 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed168_N9_st800_nx64_sf_rs_f64.json: edge_density_frac=6.08e-04 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed169_N11_st800_nx64_sf_rs_f64.json: edge_density_frac=6.17e-04 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed169_N12_st800_nx64_sf_rs_f64.json: edge_density_frac=6.13e-04 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed169_N13_st800_nx64_sf_rs_f64.json: edge_density_frac=8.34e-04 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed169_N14_st800_nx64_sf_rs_f64.json: edge_density_frac=2.62e-03 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed169_N5_st800_nx64_sf_rs_f64.json: edge_density_frac=1.61e-02 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed169_N6_st800_nx64_sf_rs_f64.json: edge_density_frac=7.70e-03 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed169_N7_st800_nx64_sf_rs_f64.json: edge_density_frac=3.14e-03 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed169_N9_st800_nx64_sf_rs_f64.json: edge_density_frac=1.60e-04 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed170_N10_st800_nx64_sf_rs_f64.json: edge_density_frac=1.13e-04 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed170_N11_st800_nx64_sf_rs_f64.json: edge_density_frac=2.22e-04 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed170_N12_st800_nx64_sf_rs_f64.json: edge_density_frac=2.29e-04 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed170_N13_st800_nx64_sf_rs_f64.json: edge_density_frac=3.48e-04 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed170_N14_st800_nx64_sf_rs_f64.json: edge_density_frac=7.72e-04 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed170_N5_st800_nx64_sf_rs_f64.json: edge_density_frac=1.11e-02 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed170_N6_st800_nx64_sf_rs_f64.json: edge_density_frac=7.47e-03 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed170_N7_st800_nx64_sf_rs_f64.json: edge_density_frac=4.16e-03 > 1e-4
+EDGE WARN ansatz/vortexscan_om0.90_seed170_N9_st800_nx64_sf_rs_f64.json: edge_density_frac=7.44e-04 > 1e-4
+EDGE WARN vra/vra_om0.80_seed163_st5001_nx64.json: edge_density_frac=1.61e-04 > 1e-4
+EDGE WARN vra/vra_om0.80_seed165_st5001_nx64.json: edge_density_frac=1.10e-04 > 1e-4
+EDGE WARN vra/vra_om0.80_seed171_st5001_nx64.json: edge_density_frac=2.71e-04 > 1e-4
+EDGE WARN vra/vra_om0.90_seed161_st5001_nx64.json: edge_density_frac=7.89e-03 > 1e-4
+EDGE WARN vra/vra_om0.90_seed162_st5001_nx64.json: edge_density_frac=1.93e-02 > 1e-4
+EDGE WARN vra/vra_om0.90_seed163_st5001_nx64.json: edge_density_frac=1.79e-02 > 1e-4
+EDGE WARN vra/vra_om0.90_seed164_st5001_nx64.json: edge_density_frac=6.88e-03 > 1e-4
+EDGE WARN vra/vra_om0.90_seed165_st5001_nx64.json: edge_density_frac=5.49e-03 > 1e-4
+EDGE WARN vra/vra_om0.90_seed166_st5001_nx64.json: edge_density_frac=7.37e-03 > 1e-4
+EDGE WARN vra/vra_om0.90_seed167_st5001_nx64.json: edge_density_frac=6.24e-03 > 1e-4
+EDGE WARN vra/vra_om0.90_seed168_st5001_nx64.json: edge_density_frac=1.87e-02 > 1e-4
+EDGE WARN vra/vra_om0.90_seed169_st5001_nx64.json: edge_density_frac=6.41e-03 > 1e-4
+EDGE WARN vra/vra_om0.90_seed170_st5001_nx64.json: edge_density_frac=1.99e-02 > 1e-4
+EDGE WARN vra/vra_om0.90_seed171_st5001_nx64.json: edge_density_frac=3.29e-03 > 1e-4
+EDGE WARN vra/vra_om0.90_seed172_st5001_nx64.json: edge_density_frac=2.36e-02 > 1e-4
+EDGE WARN vra/vra_om0.90_seed173_st5001_nx64.json: edge_density_frac=2.28e-02 > 1e-4
+EDGE WARN vra/vra_om0.90_seed174_st5001_nx64.json: edge_density_frac=8.64e-03 > 1e-4
+EDGE WARN vra/vra_om0.90_seed175_st5001_nx64.json: edge_density_frac=6.65e-03 > 1e-4
+EDGE WARN soft/softvra_om0.80_seed163_st5001_nx64_sw0.1.json: edge_density_frac=1.17e-04 > 1e-4
+EDGE WARN soft/softvra_om0.90_seed161_st5001_nx64_sw0.1.json: edge_density_frac=4.60e-03 > 1e-4
+EDGE WARN soft/softvra_om0.90_seed162_st5001_nx64_sw0.1.json: edge_density_frac=3.47e-03 > 1e-4
+EDGE WARN soft/softvra_om0.90_seed163_st5001_nx64_sw0.1.json: edge_density_frac=1.12e-03 > 1e-4
+EDGE WARN soft/softvra_om0.90_seed164_st5001_nx64_sw0.1.json: edge_density_frac=3.89e-03 > 1e-4
+EDGE WARN soft/softvra_om0.90_seed165_st5001_nx64_sw0.1.json: edge_density_frac=9.65e-03 > 1e-4
+EDGE WARN soft/softvra_om0.90_seed166_st5001_nx64_sw0.1.json: edge_density_frac=1.88e-03 > 1e-4
+EDGE WARN soft/softvra_om0.90_seed167_st5001_nx64_sw0.1.json: edge_density_frac=2.44e-04 > 1e-4
+EDGE WARN soft/softvra_om0.90_seed168_st5001_nx64_sw0.1.json: edge_density_frac=1.62e-03 > 1e-4
+EDGE WARN soft/softvra_om0.90_seed169_st5001_nx64_sw0.1.json: edge_density_frac=7.41e-04 > 1e-4
+EDGE WARN soft/softvra_om0.90_seed170_st5001_nx64_sw0.1.json: edge_density_frac=1.40e-02 > 1e-4
 
 Omega = 0.68:
-  Kong released (fixed)                  0/1 (0%, 95% CI 0-98%)           mean time   69.8 s
+  Kong released (fixed)                  0/1 (0%, 95% CI 0-98%)           mean time   71.6 s
 
 Omega = 0.80:
-  Ansatz (cheap scan + f64 polish)       9/10 (90%, 95% CI 55-100%)       mean time  251.2 s
-  VRA (single try)                       4/15 (27%, 95% CI 8-55%)         mean time   38.9 s
-  Soft winding (calibrated)              0/10 (0%, 95% CI 0-31%)          mean time 2148.2 s
-  Kong released (fixed)                  0/1 (0%, 95% CI 0-98%)           mean time   68.0 s
-  VRA (compute-matched best-of-6)        2/2 (100%, 95% CI 16-100%)       budget ~ 233.2 s
+  Ansatz (cheap scan + f64 polish)       10/10 (100%, 95% CI 69-100%)     mean time 1012.8 s
+  VRA (single try)                       4/15 (27%, 95% CI 8-55%)         mean time   38.6 s
+  Soft winding (calibrated)              1/10 (10%, 95% CI 0-45%)         mean time   96.2 s
+  Kong released (fixed)                  0/1 (0%, 95% CI 0-98%)           mean time   67.8 s
+  VRA (shared pretrain, k=26)            est  100% (blocks 0/0)      budget ~1004.6 s
+  VRA (incl. 2x pretrain, k=9)           est   94% (p=0.27, measured) budget ~1015.9 s
 
 Omega = 0.85:
-  Kong released (fixed)                  1/1 (100%, 95% CI 2-100%)        mean time   68.2 s
+  Kong released (fixed)                  1/1 (100%, 95% CI 2-100%)        mean time   67.7 s
 
 Omega = 0.90:
-  Ansatz (cheap scan + f64 polish)       6/10 (60%, 95% CI 26-88%)        mean time  415.9 s
-  VRA (single try)                       0/15 (0%, 95% CI 0-22%)          mean time   39.0 s
-  Soft winding (calibrated)              0/10 (0%, 95% CI 0-31%)          mean time   82.2 s
-  Kong released (fixed)                  0/1 (0%, 95% CI 0-98%)           mean time   68.1 s
-  VRA (compute-matched best-of-11)       0/1 (0%, 95% CI 0-98%)           budget ~ 429.2 s
-  beta=200 (f64 polish)                  5/6 (83%, 95% CI 36-100%)        median gap 0.0419%
-  gamma_y=2.0 (with mu)                  0/6 (0%, 95% CI 0-46%)           median gap 4.6429%
-  gamma_y=2.0 (no mu)                    0/6 (0%, 95% CI 0-46%)           median gap 4.6002%
+  Ansatz (cheap scan + f64 polish)       0/10 (0%, 95% CI 0-31%)          mean time  432.7 s
+  VRA (single try)                       0/15 (0%, 95% CI 0-22%)          mean time   38.1 s
+  Soft winding (calibrated)              0/10 (0%, 95% CI 0-31%)          mean time  424.0 s
+  Kong released (fixed)                  0/1 (0%, 95% CI 0-98%)           mean time   67.9 s
+  VRA (shared pretrain, k=11)            est    0% (blocks 0/1)      budget ~ 418.8 s
+  VRA (incl. 2x pretrain, k=4)           est    0% (p=0.00, measured) budget ~ 449.3 s
+EDGE WARN softtune/softvra_om0.80_seed114_st5001_nx64_sw0.5.json: edge_density_frac=3.18e-04 > 1e-4
+EDGE WARN softtune/softvra_om0.80_seed116_st5001_nx64_sw0.5.json: edge_density_frac=6.81e-04 > 1e-4
+EDGE WARN softtune/softvra_om0.80_seed112_st5001_nx64.json: edge_density_frac=2.40e-03 > 1e-4
+EDGE WARN softtune/softvra_om0.80_seed114_st5001_nx64.json: edge_density_frac=6.32e-04 > 1e-4
+EDGE WARN softtune/softvra_om0.80_seed116_st5001_nx64.json: edge_density_frac=4.92e-04 > 1e-4
+EDGE WARN softtune/softvra_om0.80_seed112_st5001_nx64_sw5.json: edge_density_frac=8.25e-03 > 1e-4
+EDGE WARN softtune/softvra_om0.80_seed114_st5001_nx64_sw5.json: edge_density_frac=2.70e-02 > 1e-4
+EDGE WARN softtune/softvra_om0.80_seed116_st5001_nx64_sw5.json: edge_density_frac=3.26e-03 > 1e-4
+
+Soft-winding calibration (old seeds):
+  softvra_om0.80_seed112_st5001_nx64.json ok 0/1  median gap 7.585%
+  softvra_om0.80_seed112_st5001_nx64_sw0.1.json ok 0/1  median gap 0.429%
+  softvra_om0.80_seed112_st5001_nx64_sw0.5.json ok 0/1  median gap 0.485%
+  softvra_om0.80_seed112_st5001_nx64_sw5.json ok 0/1  median gap 96.138%
+  softvra_om0.80_seed114_st5001_nx64.json ok 0/1  median gap 13.104%
+  softvra_om0.80_seed114_st5001_nx64_sw0.1.json ok 0/1  median gap 1.207%
+  softvra_om0.80_seed114_st5001_nx64_sw0.5.json ok 0/1  median gap 2.185%
+  softvra_om0.80_seed114_st5001_nx64_sw5.json ok 0/1  median gap 197.169%
+  softvra_om0.80_seed116_st5001_nx64.json ok 0/1  median gap 22.134%
+  softvra_om0.80_seed116_st5001_nx64_sw0.1.json ok 0/1  median gap 3.007%
+  softvra_om0.80_seed116_st5001_nx64_sw0.5.json ok 0/1  median gap 3.046%
+  softvra_om0.80_seed116_st5001_nx64_sw5.json ok 0/1  median gap 97.098%
+EDGE WARN beta200/vortexcheap_om0.80_seed161_N11_st800+2500_nx64_sf_rs_b200_pl150_f64.json: edge_density_frac=4.18e-03 > 1e-4
+EDGE WARN beta200/vortexcheap_om0.80_seed162_N10_st800+2500_nx64_sf_rs_b200_pl150_f64.json: edge_density_frac=7.64e-04 > 1e-4
+EDGE WARN beta200/vortexcheap_om0.80_seed163_N11_st800+2500_nx64_sf_rs_b200_pl150_f64.json: edge_density_frac=1.14e-03 > 1e-4
+EDGE WARN beta200/vortexcheap_om0.80_seed164_N11_st800+2500_nx64_sf_rs_b200_pl150_f64.json: edge_density_frac=2.77e-03 > 1e-4
+EDGE WARN beta200/vortexcheap_om0.80_seed165_N11_st800+2500_nx64_sf_rs_b200_pl150_f64.json: edge_density_frac=1.79e-03 > 1e-4
+EDGE WARN beta200/vortexcheap_om0.80_seed166_N11_st800+2500_nx64_sf_rs_b200_pl150_f64.json: edge_density_frac=2.00e-03 > 1e-4
+EDGE WARN beta200/vortexscan_om0.80_seed161_N10_st800_nx64_sf_rs_b200_f64.json: edge_density_frac=6.48e-04 > 1e-4
+EDGE WARN beta200/vortexscan_om0.80_seed161_N11_st800_nx64_sf_rs_b200_f64.json: edge_density_frac=2.16e-03 > 1e-4
+EDGE WARN beta200/vortexscan_om0.80_seed161_N12_st800_nx64_sf_rs_b200_f64.json: edge_density_frac=2.81e-03 > 1e-4
+EDGE WARN beta200/vortexscan_om0.80_seed161_N5_st800_nx64_sf_rs_b200_f64.json: edge_density_frac=3.54e-04 > 1e-4
+EDGE WARN beta200/vortexscan_om0.80_seed161_N6_st800_nx64_sf_rs_b200_f64.json: edge_density_frac=1.25e-03 > 1e-4
+EDGE WARN beta200/vortexscan_om0.80_seed161_N7_st800_nx64_sf_rs_b200_f64.json: edge_density_frac=1.74e-04 > 1e-4
+EDGE WARN beta200/vortexscan_om0.80_seed161_N8_st800_nx64_sf_rs_b200_f64.json: edge_density_frac=3.34e-04 > 1e-4
+EDGE WARN beta200/vortexscan_om0.80_seed161_N9_st800_nx64_sf_rs_b200_f64.json: edge_density_frac=1.77e-03 > 1e-4
+EDGE WARN beta200/vortexscan_om0.80_seed162_N10_st800_nx64_sf_rs_b200_f64.json: edge_density_frac=1.55e-03 > 1e-4
+EDGE WARN beta200/vortexscan_om0.80_seed162_N11_st800_nx64_sf_rs_b200_f64.json: edge_density_frac=1.68e-03 > 1e-4
+EDGE WARN beta200/vortexscan_om0.80_seed162_N12_st800_nx64_sf_rs_b200_f64.json: edge_density_frac=1.77e-03 > 1e-4
+EDGE WARN beta200/vortexscan_om0.80_seed162_N5_st800_nx64_sf_rs_b200_f64.json: edge_density_frac=1.35e-04 > 1e-4
+EDGE WARN beta200/vortexscan_om0.80_seed162_N6_st800_nx64_sf_rs_b200_f64.json: edge_density_frac=3.09e-04 > 1e-4
+EDGE WARN beta200/vortexscan_om0.80_seed162_N7_st800_nx64_sf_rs_b200_f64.json: edge_density_frac=2.84e-04 > 1e-4
+EDGE WARN beta200/vortexscan_om0.80_seed162_N8_st800_nx64_sf_rs_b200_f64.json: edge_density_frac=3.44e-04 > 1e-4
+EDGE WARN beta200/vortexscan_om0.80_seed162_N9_st800_nx64_sf_rs_b200_f64.json: edge_density_frac=5.26e-04 > 1e-4
+EDGE WARN beta200/vortexscan_om0.80_seed163_N10_st800_nx64_sf_rs_b200_f64.json: edge_density_frac=1.51e-03 > 1e-4
+EDGE WARN beta200/vortexscan_om0.80_seed163_N11_st800_nx64_sf_rs_b200_f64.json: edge_density_frac=1.52e-03 > 1e-4
+EDGE WARN beta200/vortexscan_om0.80_seed163_N12_st800_nx64_sf_rs_b200_f64.json: edge_density_frac=2.38e-03 > 1e-4
+EDGE WARN beta200/vortexscan_om0.80_seed163_N13_st800_nx64_sf_rs_b200_f64.json: edge_density_frac=6.10e-03 > 1e-4
+EDGE WARN beta200/vortexscan_om0.80_seed163_N6_st800_nx64_sf_rs_b200_f64.json: edge_density_frac=7.04e-04 > 1e-4
+EDGE WARN beta200/vortexscan_om0.80_seed163_N8_st800_nx64_sf_rs_b200_f64.json: edge_density_frac=1.60e-04 > 1e-4
+EDGE WARN beta200/vortexscan_om0.80_seed163_N9_st800_nx64_sf_rs_b200_f64.json: edge_density_frac=3.73e-04 > 1e-4
+EDGE WARN beta200/vortexscan_om0.80_seed164_N10_st800_nx64_sf_rs_b200_f64.json: edge_density_frac=1.46e-03 > 1e-4
+EDGE WARN beta200/vortexscan_om0.80_seed164_N11_st800_nx64_sf_rs_b200_f64.json: edge_density_frac=1.13e-03 > 1e-4
+EDGE WARN beta200/vortexscan_om0.80_seed164_N12_st800_nx64_sf_rs_b200_f64.json: edge_density_frac=3.90e-03 > 1e-4
+EDGE WARN beta200/vortexscan_om0.80_seed164_N5_st800_nx64_sf_rs_b200_f64.json: edge_density_frac=4.02e-04 > 1e-4
+EDGE WARN beta200/vortexscan_om0.80_seed164_N6_st800_nx64_sf_rs_b200_f64.json: edge_density_frac=4.95e-04 > 1e-4
+EDGE WARN beta200/vortexscan_om0.80_seed164_N7_st800_nx64_sf_rs_b200_f64.json: edge_density_frac=1.83e-04 > 1e-4
+EDGE WARN beta200/vortexscan_om0.80_seed164_N8_st800_nx64_sf_rs_b200_f64.json: edge_density_frac=3.83e-04 > 1e-4
+EDGE WARN beta200/vortexscan_om0.80_seed164_N9_st800_nx64_sf_rs_b200_f64.json: edge_density_frac=3.39e-04 > 1e-4
+EDGE WARN beta200/vortexscan_om0.80_seed165_N10_st800_nx64_sf_rs_b200_f64.json: edge_density_frac=1.03e-03 > 1e-4
+EDGE WARN beta200/vortexscan_om0.80_seed165_N11_st800_nx64_sf_rs_b200_f64.json: edge_density_frac=8.38e-04 > 1e-4
+EDGE WARN beta200/vortexscan_om0.80_seed165_N12_st800_nx64_sf_rs_b200_f64.json: edge_density_frac=2.53e-03 > 1e-4
+EDGE WARN beta200/vortexscan_om0.80_seed165_N13_st800_nx64_sf_rs_b200_f64.json: edge_density_frac=2.30e-03 > 1e-4
+EDGE WARN beta200/vortexscan_om0.80_seed165_N5_st800_nx64_sf_rs_b200_f64.json: edge_density_frac=7.86e-03 > 1e-4
+EDGE WARN beta200/vortexscan_om0.80_seed165_N6_st800_nx64_sf_rs_b200_f64.json: edge_density_frac=6.31e-04 > 1e-4
+EDGE WARN beta200/vortexscan_om0.80_seed165_N7_st800_nx64_sf_rs_b200_f64.json: edge_density_frac=1.70e-04 > 1e-4
+EDGE WARN beta200/vortexscan_om0.80_seed165_N8_st800_nx64_sf_rs_b200_f64.json: edge_density_frac=5.86e-04 > 1e-4
+EDGE WARN beta200/vortexscan_om0.80_seed165_N9_st800_nx64_sf_rs_b200_f64.json: edge_density_frac=2.72e-03 > 1e-4
+EDGE WARN beta200/vortexscan_om0.80_seed166_N10_st800_nx64_sf_rs_b200_f64.json: edge_density_frac=7.60e-04 > 1e-4
+EDGE WARN beta200/vortexscan_om0.80_seed166_N11_st800_nx64_sf_rs_b200_f64.json: edge_density_frac=1.58e-03 > 1e-4
+EDGE WARN beta200/vortexscan_om0.80_seed166_N12_st800_nx64_sf_rs_b200_f64.json: edge_density_frac=4.99e-03 > 1e-4
+EDGE WARN beta200/vortexscan_om0.80_seed166_N5_st800_nx64_sf_rs_b200_f64.json: edge_density_frac=1.49e-04 > 1e-4
+EDGE WARN beta200/vortexscan_om0.80_seed166_N6_st800_nx64_sf_rs_b200_f64.json: edge_density_frac=3.43e-04 > 1e-4
+EDGE WARN beta200/vortexscan_om0.80_seed166_N7_st800_nx64_sf_rs_b200_f64.json: edge_density_frac=1.03e-04 > 1e-4
+EDGE WARN beta200/vortexscan_om0.80_seed166_N8_st800_nx64_sf_rs_b200_f64.json: edge_density_frac=1.25e-04 > 1e-4
+EDGE WARN beta200/vortexscan_om0.80_seed166_N9_st800_nx64_sf_rs_b200_f64.json: edge_density_frac=4.40e-04 > 1e-4
+  beta=200 (f64 polish)                  0/6 (0%, 95% CI 0-46%)           median gap 0.0414%
+  gamma_y=2.0 (with mu)                  6/6 (100%, 95% CI 54-100%)       median gap 0.0030%
+  gamma_y=2.0 (no mu)                    6/6 (100%, 95% CI 54-100%)       median gap 0.0042%
 
 ==============================================================================
 OPTION 1: AMORTIZED PARAMETRIC SOLVER psi(x, y; Omega)
 ==============================================================================
-  param_free     : 4/55 (7%, 95% CI 2-18%)          median gap 1.139%  train 116 s  eval/Omega 5.4 ms
-  param_vortex   : 39/55 (71%, 95% CI 57-82%)       median gap 0.027%  train 793 s  eval/Omega 9.1 ms
+  param_free     : 5 seeds, per-seed pass 45% +/- 6%  median gap 0.098%  train 769 s  eval/Omega 5.2 ms
+  param_vortex   : 5 seeds, per-seed pass 65% +/- 4%  median gap 0.027%  train 778 s  eval/Omega 8.4 ms
 
 ==============================================================================
 OPTION 2: INVERSE PHASE & PARAMETER RECOVERY FROM NOISY |psi|^2
 ==============================================================================
-  Omega=0.80 control   : count 0/5  median psi_L2=1.404  omega_err=0.142  beta_rel_err=143.9%
-  Omega=0.80 soft      : count 0/5  median psi_L2=0.918  omega_err=0.138  beta_rel_err=172.2%
-  Omega=0.80 vortex    : count 3/5  median psi_L2=1.227  omega_err=0.015  beta_rel_err=11.1%
-  Omega=0.90 control   : count 0/5  median psi_L2=1.316  omega_err=0.568  beta_rel_err=428.9%
-  Omega=0.90 soft      : count 0/5  median psi_L2=1.277  omega_err=0.658  beta_rel_err=435.6%
-  Omega=0.90 vortex    : count 3/5  median psi_L2=1.124  omega_err=0.021  beta_rel_err=25.8%
+  Omega=0.80 control   : count 0/5  median psi_L2=1.406 (conj=1.035, orth=1.414)  omega_err=0.142  beta_rel_err=122.4%
+  Omega=0.80 soft      : count 0/5  median psi_L2=1.212 (conj=1.116, orth=1.414)  omega_err=0.176  beta_rel_err=123.6%
+  Omega=0.80 vortex    : count 4/5  median psi_L2=1.141 (conj=1.141, orth=1.414)  omega_err=0.009  beta_rel_err=6.3%
+  Omega=0.90 control   : count 0/2  median psi_L2=1.358 (conj=1.358, orth=1.414)  omega_err=0.750  beta_rel_err=402.0%
+  Omega=0.90 soft      : count 0/2  median psi_L2=1.256 (conj=1.256, orth=1.414)  omega_err=0.323  beta_rel_err=420.5%
+  Omega=0.90 vortex    : count 0/2  median psi_L2=1.123 (conj=1.123, orth=1.414)  omega_err=0.018  beta_rel_err=22.3%
 
 ==============================================================================
 OPTION 3: HARD REGIMES + HYBRID VortexNet -> CG POLISH
 ==============================================================================
-  om=0.85 b=100 g=2 l4=0 s=161: CG 75% (1124 iters, 3.5s/start) | NN gap=4.472% -> Hybrid gap=0.0000% (477 CG iters, 1.5s)
-  om=0.85 b=100 g=2 l4=0 s=162: CG 75% (1124 iters, 3.5s/start) | NN gap=4.586% -> Hybrid gap=0.0000% (521 CG iters, 1.6s)
-  om=0.85 b=100 g=2 l4=0 s=163: CG 75% (1124 iters, 3.5s/start) | NN gap=4.496% -> Hybrid gap=0.0000% (522 CG iters, 1.6s)
-  om=1.05 b=200 g=1 l4=0.05 s=161: CG 38% (3281 iters, 10.3s/start) | NN gap=0.050% -> Hybrid gap=0.0000% (911 CG iters, 2.9s)
-  om=1.05 b=200 g=1 l4=0.05 s=162: CG 38% (3281 iters, 10.2s/start) | NN gap=0.023% -> Hybrid gap=0.0000% (745 CG iters, 2.3s)
-  om=1.05 b=200 g=1 l4=0.05 s=163: CG 38% (3281 iters, 10.3s/start) | NN gap=0.027% -> Hybrid gap=0.0000% (740 CG iters, 2.3s)

@@ -1,0 +1,28 @@
+Reference: omega=0.8, beta=100.0 | Blind N=9, r_est=3.98 (no beta leak, clip_noise=False)
+
+[inv_vortex_om0.80_b100_g1_L6_n128_obs64_s161_noise0.03_st41_cfg238b4a91d214] on cuda
+  step     0  data=0.5199  pde=2.7894  om=0.600  beta=60.0
+  step     8  data=0.3104  pde=3.7053  om=0.600  beta=60.0
+  step    16  data=0.2196  pde=3.0854  om=0.609  beta=57.8
+  step    24  data=0.1546  pde=2.1768  om=0.619  beta=56.3
+  step    32  data=0.1347  pde=1.9041  om=0.624  beta=56.6
+  step    40  data=0.1281  pde=1.8557  om=0.626  beta=56.8
+  psi_L2=1.2416 (conj=1.2416)  rho_L2=0.3470  N=9/7  om_hat=0.626  beta_hat=56.9  34 s
+
+[inv_control_om0.80_b100_g1_L6_n128_obs64_s161_noise0.03_st41_cfgba7c5d3bb2a8] on cuda
+  step     0  data=0.7705  pde=0.7030  om=0.600  beta=60.0
+  step     8  data=0.4919  pde=1.4118  om=0.600  beta=60.0
+  step    16  data=0.3840  pde=1.5048  om=0.591  beta=62.4
+  step    24  data=0.3635  pde=1.3522  om=0.581  beta=65.2
+  step    32  data=0.3631  pde=1.2466  om=0.576  beta=66.7
+  step    40  data=0.3412  pde=1.3853  om=0.575  beta=67.1
+  psi_L2=1.2432 (conj=1.2432)  rho_L2=0.5787  N=0/7  om_hat=0.575  beta_hat=67.1  4 s
+
+[inv_soft_om0.80_b100_g1_L6_n128_obs64_s161_noise0.03_st41_cfge90104a15bef] on cuda
+  step     0  data=0.7705  pde=0.7030  om=0.600  beta=60.0
+  step     8  data=0.4918  pde=1.4105  om=0.600  beta=60.0
+  step    16  data=0.3843  pde=1.5011  om=0.591  beta=62.4
+  step    24  data=0.3639  pde=1.3496  om=0.581  beta=65.2
+  step    32  data=0.3643  pde=1.2387  om=0.576  beta=66.7
+  step    40  data=0.3431  pde=1.3769  om=0.575  beta=67.1
+  psi_L2=1.2408 (conj=1.2408)  rho_L2=0.5804  N=0/7  om_hat=0.575  beta_hat=67.1  7 s

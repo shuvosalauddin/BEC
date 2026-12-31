@@ -1,0 +1,1141 @@
+{
+ "b100_g2_o0.85_L9_n192": {
+  "energy": 4.6789982279906095,
+  "N": 1,
+  "centers": [
+   [
+    -0.047,
+    0.047,
+    1
+   ]
+  ],
+  "psi_file": "refwork2\\b100_g2_o0.85_L9_n192.npy",
+  "beta": 100,
+  "omega": 0.85,
+  "gamma_y": 2.0,
+  "lambda4": 0.0,
+  "quartic_coef": 1.0,
+  "box_L": 9.0,
+  "grid_n": 192,
+  "method": "Fourier pseudospectral, preconditioned nonlinear CG, multi-start",
+  "residual_tolerance": 1e-05,
+  "accepted_residual": 1.1e-05,
+  "same_state_rel_energy": 0.0002,
+  "starts": 40,
+  "unconverged_starts": 0,
+  "start_success_rate": 0.55,
+  "mixed_start_found_it": true,
+  "seconds_per_start": 67.30464297533035,
+  "edge_density_frac": 4.441038584788661e-09,
+  "energy_next_state_percent": 0.09290528380443419,
+  "refined": {
+   "box_L": 13.5,
+   "grid_n": 360,
+   "energy": 4.678998226848906,
+   "N": 1,
+   "residual": 8.83268146888259e-06,
+   "converged": true,
+   "energy_change_percent": -2.44006037597444e-08
+  }
+ },
+ "b100_g1_o0.90_L8_n171": {
+  "energy": 2.648411212317847,
+  "N": 12,
+  "centers": [
+   [
+    0.374,
+    -3.088,
+    1
+   ],
+   [
+    2.246,
+    -2.152,
+    1
+   ],
+   [
+    -1.404,
+    -2.058,
+    1
+   ],
+   [
+    0.561,
+    -1.029,
+    1
+   ],
+   [
+    -2.994,
+    -0.936,
+    1
+   ],
+   [
+    2.526,
+    -0.094,
+    1
+   ],
+   [
+    -1.123,
+    0.094,
+    1
+   ],
+   [
+    0.655,
+    0.936,
+    1
+   ],
+   [
+    -2.807,
+    1.216,
+    1
+   ],
+   [
+    2.526,
+    1.871,
+    1
+   ],
+   [
+    -1.123,
+    2.246,
+    1
+   ],
+   [
+    0.655,
+    2.994,
+    1
+   ]
+  ],
+  "psi_file": "refwork2\\b100_g1_o0.90_L8_n171.npy",
+  "beta": 100.0,
+  "omega": 0.9,
+  "gamma_y": 1.0,
+  "lambda4": 0.0,
+  "quartic_coef": 1.0,
+  "box_L": 8.0,
+  "grid_n": 171,
+  "method": "Fourier pseudospectral, preconditioned nonlinear CG, multi-start",
+  "residual_tolerance": 1e-05,
+  "accepted_residual": 1.1e-05,
+  "same_state_rel_energy": 0.0002,
+  "starts": 1,
+  "unconverged_starts": 0,
+  "start_success_rate": 1.0,
+  "mixed_start_found_it": false,
+  "seconds_per_start": 21.986217498779297,
+  "edge_density_frac": 8.221242328265064e-11,
+  "energy_next_state_percent": null
+ },
+ "b200_g1_o0.90_L6_n128": {
+  "energy": 3.3695679528668387,
+  "N": 19,
+  "centers": [
+   [
+    -2.109,
+    -3.609,
+    1
+   ],
+   [
+    -0.047,
+    -3.609,
+    1
+   ],
+   [
+    2.016,
+    -3.609,
+    1
+   ],
+   [
+    -3.141,
+    -1.922,
+    1
+   ],
+   [
+    3.141,
+    -1.922,
+    1
+   ],
+   [
+    -1.078,
+    -1.828,
+    1
+   ],
+   [
+    0.984,
+    -1.828,
+    1
+   ],
+   [
+    -3.984,
+    -0.047,
+    1
+   ],
+   [
+    -2.016,
+    -0.047,
+    1
+   ],
+   [
+    -0.047,
+    -0.047,
+    1
+   ],
+   [
+    2.016,
+    -0.047,
+    1
+   ],
+   [
+    3.891,
+    -0.047,
+    1
+   ],
+   [
+    -1.078,
+    1.734,
+    1
+   ],
+   [
+    0.984,
+    1.734,
+    1
+   ],
+   [
+    -3.141,
+    1.828,
+    1
+   ],
+   [
+    3.141,
+    1.828,
+    1
+   ],
+   [
+    -2.109,
+    3.516,
+    1
+   ],
+   [
+    -0.047,
+    3.516,
+    1
+   ],
+   [
+    2.016,
+    3.516,
+    1
+   ]
+  ],
+  "psi_file": "refwork2\\b200_g1_o0.90_L6_n128.npy",
+  "beta": 200.0,
+  "omega": 0.9,
+  "gamma_y": 1.0,
+  "lambda4": 0.0,
+  "quartic_coef": 1.0,
+  "box_L": 6.0,
+  "grid_n": 128,
+  "method": "Fourier pseudospectral, preconditioned nonlinear CG, multi-start",
+  "residual_tolerance": 1e-05,
+  "accepted_residual": 1.1e-05,
+  "same_state_rel_energy": 0.0002,
+  "starts": 1,
+  "unconverged_starts": 0,
+  "start_success_rate": 0.0,
+  "mixed_start_found_it": true,
+  "seconds_per_start": 125.9008936882019,
+  "edge_density_frac": 0.014186478741534465,
+  "energy_next_state_percent": 0.05849296098427992
+ },
+ "b200_g1_o0.90_L8_n171": {
+  "energy": 3.364203930439481,
+  "N": 19,
+  "centers": [
+   [
+    -0.0,
+    -4.023,
+    1
+   ],
+   [
+    -1.778,
+    -3.181,
+    1
+   ],
+   [
+    1.778,
+    -3.181,
+    1
+   ],
+   [
+    -3.556,
+    -2.058,
+    1
+   ],
+   [
+    -0.0,
+    -2.058,
+    1
+   ],
+   [
+    3.556,
+    -2.058,
+    1
+   ],
+   [
+    -1.778,
+    -1.029,
+    1
+   ],
+   [
+    1.778,
+    -1.029,
+    1
+   ],
+   [
+    -3.649,
+    -0.0,
+    1
+   ],
+   [
+    -0.0,
+    -0.0,
+    1
+   ],
+   [
+    3.649,
+    -0.0,
+    1
+   ],
+   [
+    -1.778,
+    1.029,
+    1
+   ],
+   [
+    1.778,
+    1.029,
+    1
+   ],
+   [
+    -3.556,
+    2.058,
+    1
+   ],
+   [
+    -0.0,
+    2.058,
+    1
+   ],
+   [
+    3.556,
+    2.058,
+    1
+   ],
+   [
+    -1.778,
+    3.181,
+    1
+   ],
+   [
+    1.778,
+    3.181,
+    1
+   ],
+   [
+    -0.0,
+    4.023,
+    1
+   ]
+  ],
+  "psi_file": "refwork2\\b200_g1_o0.90_L8_n171.npy",
+  "beta": 200.0,
+  "omega": 0.9,
+  "gamma_y": 1.0,
+  "lambda4": 0.0,
+  "quartic_coef": 1.0,
+  "box_L": 8.0,
+  "grid_n": 171,
+  "method": "Fourier pseudospectral, preconditioned nonlinear CG, multi-start",
+  "residual_tolerance": 1e-05,
+  "accepted_residual": 1.1e-05,
+  "same_state_rel_energy": 0.0002,
+  "starts": 1,
+  "unconverged_starts": 1,
+  "start_success_rate": 0.0,
+  "mixed_start_found_it": true,
+  "seconds_per_start": 125.83495235443115,
+  "edge_density_frac": 3.2064019452587327e-07,
+  "energy_next_state_percent": null
+ },
+ "b200_g1_o0.90_L10_n213": {
+  "energy": 3.3642038690459684,
+  "N": 19,
+  "centers": [
+   [
+    -0.0,
+    -4.038,
+    1
+   ],
+   [
+    -1.784,
+    -3.099,
+    1
+   ],
+   [
+    1.784,
+    -3.099,
+    1
+   ],
+   [
+    -3.474,
+    -2.066,
+    1
+   ],
+   [
+    -0.0,
+    -2.066,
+    1
+   ],
+   [
+    3.474,
+    -2.066,
+    1
+   ],
+   [
+    -1.784,
+    -1.033,
+    1
+   ],
+   [
+    1.784,
+    -1.033,
+    1
+   ],
+   [
+    -3.662,
+    -0.0,
+    1
+   ],
+   [
+    -0.0,
+    -0.0,
+    1
+   ],
+   [
+    3.662,
+    -0.0,
+    1
+   ],
+   [
+    -1.784,
+    1.033,
+    1
+   ],
+   [
+    1.784,
+    1.033,
+    1
+   ],
+   [
+    -3.474,
+    2.066,
+    1
+   ],
+   [
+    -0.0,
+    2.066,
+    1
+   ],
+   [
+    3.474,
+    2.066,
+    1
+   ],
+   [
+    -1.784,
+    3.099,
+    1
+   ],
+   [
+    1.784,
+    3.099,
+    1
+   ],
+   [
+    -0.0,
+    4.038,
+    1
+   ]
+  ],
+  "psi_file": "refwork2\\b200_g1_o0.90_L10_n213.npy",
+  "beta": 200.0,
+  "omega": 0.9,
+  "gamma_y": 1.0,
+  "lambda4": 0.0,
+  "quartic_coef": 1.0,
+  "box_L": 10.0,
+  "grid_n": 213,
+  "method": "Fourier pseudospectral, preconditioned nonlinear CG, multi-start",
+  "residual_tolerance": 1e-05,
+  "accepted_residual": 1.1e-05,
+  "same_state_rel_energy": 0.0002,
+  "starts": 1,
+  "unconverged_starts": 0,
+  "start_success_rate": 0.0,
+  "mixed_start_found_it": false,
+  "seconds_per_start": 168.5924620628357,
+  "edge_density_frac": 1.854459697891547e-14,
+  "energy_next_state_percent": 0.13888919627160767
+ },
+ "b500_g1_o0.80_L10_n213": {
+  "energy": 6.099743966196139,
+  "N": 19,
+  "centers": [
+   [
+    -1.69,
+    -3.944,
+    1
+   ],
+   [
+    0.469,
+    -3.85,
+    1
+   ],
+   [
+    2.535,
+    -3.474,
+    1
+   ],
+   [
+    -3.099,
+    -2.347,
+    1
+   ],
+   [
+    -0.845,
+    -1.972,
+    1
+   ],
+   [
+    1.315,
+    -1.784,
+    1
+   ],
+   [
+    3.568,
+    -1.502,
+    1
+   ],
+   [
+    -4.225,
+    -0.469,
+    1
+   ],
+   [
+    -2.16,
+    -0.282,
+    1
+   ],
+   [
+    -0.0,
+    -0.0,
+    1
+   ],
+   [
+    2.16,
+    0.282,
+    1
+   ],
+   [
+    4.225,
+    0.469,
+    1
+   ],
+   [
+    -3.568,
+    1.502,
+    1
+   ],
+   [
+    -1.315,
+    1.784,
+    1
+   ],
+   [
+    0.845,
+    1.972,
+    1
+   ],
+   [
+    3.099,
+    2.347,
+    1
+   ],
+   [
+    -2.535,
+    3.474,
+    1
+   ],
+   [
+    -0.469,
+    3.85,
+    1
+   ],
+   [
+    1.69,
+    3.944,
+    1
+   ]
+  ],
+  "psi_file": "refwork2\\b500_g1_o0.80_L10_n213.npy",
+  "beta": 500.0,
+  "omega": 0.8,
+  "gamma_y": 1.0,
+  "lambda4": 0.0,
+  "quartic_coef": 1.0,
+  "box_L": 10.0,
+  "grid_n": 213,
+  "method": "Fourier pseudospectral, preconditioned nonlinear CG, multi-start",
+  "residual_tolerance": 1e-05,
+  "accepted_residual": 1.1e-05,
+  "same_state_rel_energy": 0.0002,
+  "starts": 3,
+  "unconverged_starts": 0,
+  "start_success_rate": 0.3333333333333333,
+  "mixed_start_found_it": false,
+  "seconds_per_start": 280.5645221074422,
+  "edge_density_frac": 1.3597552363023864e-14,
+  "energy_next_state_percent": 0.03019131021153587
+ },
+ "b100_g1_o0.60_L6_n128": {
+  "energy": 3.7517321628238465,
+  "N": 2,
+  "centers": [
+   [
+    -1.078,
+    -0.047,
+    1
+   ],
+   [
+    1.078,
+    0.047,
+    1
+   ]
+  ],
+  "psi_file": "refwork2\\b100_g1_o0.60_L6_n128.npy",
+  "beta": 100.0,
+  "omega": 0.6,
+  "gamma_y": 1.0,
+  "lambda4": 0.0,
+  "quartic_coef": 1.0,
+  "box_L": 6.0,
+  "grid_n": 128,
+  "method": "Fourier pseudospectral, preconditioned nonlinear CG, multi-start",
+  "residual_tolerance": 1e-05,
+  "accepted_residual": 1.1e-05,
+  "same_state_rel_energy": 0.0002,
+  "starts": 60,
+  "unconverged_starts": 0,
+  "start_success_rate": 0.48333333333333334,
+  "mixed_start_found_it": false,
+  "seconds_per_start": 3.062890116373698,
+  "edge_density_frac": 5.03436766688473e-08,
+  "energy_next_state_percent": 0.26229753797233357,
+  "refined": {
+   "box_L": 9.0,
+   "grid_n": 240,
+   "energy": 3.7517321716062333,
+   "N": 2,
+   "residual": 9.497330987085888e-06,
+   "converged": true,
+   "energy_change_percent": 2.3408885940767732e-07
+  }
+ },
+ "b100_g1_o0.63_L6_n128": {
+  "energy": 3.695863993484381,
+  "N": 3,
+  "centers": [
+   [
+    0.328,
+    -1.453,
+    1
+   ],
+   [
+    -1.359,
+    0.422,
+    1
+   ],
+   [
+    1.078,
+    0.984,
+    1
+   ]
+  ],
+  "psi_file": "refwork2\\b100_g1_o0.63_L6_n128.npy",
+  "beta": 100.0,
+  "omega": 0.63,
+  "gamma_y": 1.0,
+  "lambda4": 0.0,
+  "quartic_coef": 1.0,
+  "box_L": 6.0,
+  "grid_n": 128,
+  "method": "Fourier pseudospectral, preconditioned nonlinear CG, multi-start",
+  "residual_tolerance": 1e-05,
+  "accepted_residual": 1.1e-05,
+  "same_state_rel_energy": 0.0002,
+  "starts": 60,
+  "unconverged_starts": 0,
+  "start_success_rate": 0.45,
+  "mixed_start_found_it": false,
+  "seconds_per_start": 3.0405132452646892,
+  "edge_density_frac": 1.4246613487061735e-08,
+  "energy_next_state_percent": 0.12212601583092564,
+  "refined": {
+   "box_L": 9.0,
+   "grid_n": 240,
+   "energy": 3.6958639797292574,
+   "N": 3,
+   "residual": 9.463308892501007e-06,
+   "converged": true,
+   "energy_change_percent": -3.7217613435558405e-07
+  }
+ },
+ "b100_g1_o0.64_L6_n128": {
+  "energy": 3.673372612184149,
+  "N": 3,
+  "centers": [
+   [
+    -0.141,
+    -1.453,
+    1
+   ],
+   [
+    1.359,
+    0.516,
+    1
+   ],
+   [
+    -1.172,
+    0.891,
+    1
+   ]
+  ],
+  "psi_file": "refwork2\\b100_g1_o0.64_L6_n128.npy",
+  "beta": 100.0,
+  "omega": 0.64,
+  "gamma_y": 1.0,
+  "lambda4": 0.0,
+  "quartic_coef": 1.0,
+  "box_L": 6.0,
+  "grid_n": 128,
+  "method": "Fourier pseudospectral, preconditioned nonlinear CG, multi-start",
+  "residual_tolerance": 1e-05,
+  "accepted_residual": 1.1e-05,
+  "same_state_rel_energy": 0.0002,
+  "starts": 60,
+  "unconverged_starts": 0,
+  "start_success_rate": 0.7666666666666667,
+  "mixed_start_found_it": false,
+  "seconds_per_start": 4.594166723887126,
+  "edge_density_frac": 3.2971945746262395e-08,
+  "energy_next_state_percent": 0.2629035549437164,
+  "refined": {
+   "box_L": 9.0,
+   "grid_n": 240,
+   "energy": 3.6733725981019116,
+   "N": 3,
+   "residual": 6.694926966269739e-06,
+   "converged": true,
+   "energy_change_percent": -3.8335988827853384e-07
+  }
+ },
+ "b100_g1_o0.65_L6_n128": {
+  "energy": 3.6506138810113384,
+  "N": 3,
+  "centers": [
+   [
+    0.047,
+    -1.453,
+    1
+   ],
+   [
+    -1.266,
+    0.703,
+    1
+   ],
+   [
+    1.172,
+    0.703,
+    1
+   ]
+  ],
+  "psi_file": "refwork2\\b100_g1_o0.65_L6_n128.npy",
+  "beta": 100.0,
+  "omega": 0.65,
+  "gamma_y": 1.0,
+  "lambda4": 0.0,
+  "quartic_coef": 1.0,
+  "box_L": 6.0,
+  "grid_n": 128,
+  "method": "Fourier pseudospectral, preconditioned nonlinear CG, multi-start",
+  "residual_tolerance": 1e-05,
+  "accepted_residual": 1.1e-05,
+  "same_state_rel_energy": 0.0002,
+  "starts": 60,
+  "unconverged_starts": 0,
+  "start_success_rate": 0.7666666666666667,
+  "mixed_start_found_it": false,
+  "seconds_per_start": 3.798547613620758,
+  "edge_density_frac": 2.4878904204669957e-08,
+  "energy_next_state_percent": 0.40813612036909586,
+  "refined": {
+   "box_L": 9.0,
+   "grid_n": 240,
+   "energy": 3.650613866974366,
+   "N": 3,
+   "residual": 9.797425061972644e-06,
+   "converged": true,
+   "energy_change_percent": -3.8450992390082206e-07
+  }
+ },
+ "b100_g1_o0.66_L6_n128": {
+  "energy": 3.6276012436643006,
+  "N": 3,
+  "centers": [
+   [
+    0.609,
+    -1.266,
+    1
+   ],
+   [
+    -1.359,
+    0.047,
+    1
+   ],
+   [
+    0.797,
+    1.172,
+    1
+   ]
+  ],
+  "psi_file": "refwork2\\b100_g1_o0.66_L6_n128.npy",
+  "beta": 100.0,
+  "omega": 0.66,
+  "gamma_y": 1.0,
+  "lambda4": 0.0,
+  "quartic_coef": 1.0,
+  "box_L": 6.0,
+  "grid_n": 128,
+  "method": "Fourier pseudospectral, preconditioned nonlinear CG, multi-start",
+  "residual_tolerance": 1e-05,
+  "accepted_residual": 1.1e-05,
+  "same_state_rel_energy": 0.0002,
+  "starts": 60,
+  "unconverged_starts": 0,
+  "start_success_rate": 0.7166666666666667,
+  "mixed_start_found_it": true,
+  "seconds_per_start": 3.8712791919708254,
+  "edge_density_frac": 2.4371132292096674e-08,
+  "energy_next_state_percent": 0.3285714965173936,
+  "refined": {
+   "box_L": 9.0,
+   "grid_n": 240,
+   "energy": 3.6276012297408124,
+   "N": 3,
+   "residual": 9.54594354111565e-06,
+   "converged": true,
+   "energy_change_percent": -3.83820797367207e-07
+  }
+ },
+ "b100_g1_o0.67_L6_n128": {
+  "energy": 3.604346622153445,
+  "N": 3,
+  "centers": [
+   [
+    0.609,
+    -1.172,
+    1
+   ],
+   [
+    -1.359,
+    0.047,
+    1
+   ],
+   [
+    0.703,
+    1.172,
+    1
+   ]
+  ],
+  "psi_file": "refwork2\\b100_g1_o0.67_L6_n128.npy",
+  "beta": 100.0,
+  "omega": 0.67,
+  "gamma_y": 1.0,
+  "lambda4": 0.0,
+  "quartic_coef": 1.0,
+  "box_L": 6.0,
+  "grid_n": 128,
+  "method": "Fourier pseudospectral, preconditioned nonlinear CG, multi-start",
+  "residual_tolerance": 1e-05,
+  "accepted_residual": 1.1e-05,
+  "same_state_rel_energy": 0.0002,
+  "starts": 60,
+  "unconverged_starts": 0,
+  "start_success_rate": 0.55,
+  "mixed_start_found_it": true,
+  "seconds_per_start": 4.726646999518077,
+  "edge_density_frac": 2.7855344910171128e-08,
+  "energy_next_state_percent": 0.22888283902753326,
+  "refined": {
+   "box_L": 9.0,
+   "grid_n": 240,
+   "energy": 3.6043466082899283,
+   "N": 3,
+   "residual": 6.106571507397577e-06,
+   "converged": true,
+   "energy_change_percent": -3.8463328078108816e-07
+  }
+ },
+ "b100_g1_o0.68_L6_n128": {
+  "energy": 3.580860503551678,
+  "N": 3,
+  "centers": [
+   [
+    0.609,
+    -1.172,
+    1
+   ],
+   [
+    -1.359,
+    0.047,
+    1
+   ],
+   [
+    0.703,
+    1.172,
+    1
+   ]
+  ],
+  "psi_file": "refwork2\\b100_g1_o0.68_L6_n128.npy",
+  "beta": 100.0,
+  "omega": 0.68,
+  "gamma_y": 1.0,
+  "lambda4": 0.0,
+  "quartic_coef": 1.0,
+  "box_L": 6.0,
+  "grid_n": 128,
+  "method": "Fourier pseudospectral, preconditioned nonlinear CG, multi-start",
+  "residual_tolerance": 1e-05,
+  "accepted_residual": 1.1e-05,
+  "same_state_rel_energy": 0.0002,
+  "starts": 60,
+  "unconverged_starts": 0,
+  "start_success_rate": 0.43333333333333335,
+  "mixed_start_found_it": false,
+  "seconds_per_start": 5.762812817096711,
+  "edge_density_frac": 2.8680397656132814e-08,
+  "energy_next_state_percent": 0.11521999124020077,
+  "refined": {
+   "box_L": 9.0,
+   "grid_n": 240,
+   "energy": 3.5808604898190994,
+   "N": 3,
+   "residual": 6.099900811464792e-06,
+   "converged": true,
+   "energy_change_percent": -3.8349939890380824e-07
+  }
+ },
+ "b100_g1_o0.70_L6_n128": {
+  "energy": 3.528520912284341,
+  "N": 4,
+  "centers": [
+   [
+    0.141,
+    -1.641,
+    1
+   ],
+   [
+    -1.641,
+    -0.141,
+    1
+   ],
+   [
+    1.641,
+    0.141,
+    1
+   ],
+   [
+    -0.141,
+    1.641,
+    1
+   ]
+  ],
+  "psi_file": "refwork2\\b100_g1_o0.70_L6_n128.npy",
+  "beta": 100.0,
+  "omega": 0.7,
+  "gamma_y": 1.0,
+  "lambda4": 0.0,
+  "quartic_coef": 1.0,
+  "box_L": 6.0,
+  "grid_n": 128,
+  "method": "Fourier pseudospectral, preconditioned nonlinear CG, multi-start",
+  "residual_tolerance": 1e-05,
+  "accepted_residual": 1.1e-05,
+  "same_state_rel_energy": 0.0002,
+  "starts": 60,
+  "unconverged_starts": 0,
+  "start_success_rate": 0.7,
+  "mixed_start_found_it": true,
+  "seconds_per_start": 4.640836970011393,
+  "edge_density_frac": 2.986801425406816e-07,
+  "energy_next_state_percent": 0.13340755414235073,
+  "refined": {
+   "box_L": 9.0,
+   "grid_n": 240,
+   "energy": 3.5285209529699113,
+   "N": 4,
+   "residual": 9.966154136793714e-06,
+   "converged": true,
+   "energy_change_percent": 1.1530488785993498e-06
+  }
+ },
+ "b100_g1_o0.80_L6_n128": {
+  "energy": 3.190371721059779,
+  "N": 7,
+  "centers": [
+   [
+    0.047,
+    -2.203,
+    1
+   ],
+   [
+    -1.922,
+    -1.172,
+    1
+   ],
+   [
+    2.016,
+    -1.078,
+    1
+   ],
+   [
+    -0.047,
+    -0.047,
+    1
+   ],
+   [
+    -2.016,
+    1.078,
+    1
+   ],
+   [
+    1.922,
+    1.172,
+    1
+   ],
+   [
+    -0.047,
+    2.203,
+    1
+   ]
+  ],
+  "psi_file": "refwork2\\b100_g1_o0.80_L6_n128.npy",
+  "beta": 100.0,
+  "omega": 0.8,
+  "gamma_y": 1.0,
+  "lambda4": 0.0,
+  "quartic_coef": 1.0,
+  "box_L": 6.0,
+  "grid_n": 128,
+  "method": "Fourier pseudospectral, preconditioned nonlinear CG, multi-start",
+  "residual_tolerance": 1e-05,
+  "accepted_residual": 1.1e-05,
+  "same_state_rel_energy": 0.0002,
+  "starts": 60,
+  "unconverged_starts": 0,
+  "start_success_rate": 0.7,
+  "mixed_start_found_it": true,
+  "seconds_per_start": 10.940791861216228,
+  "edge_density_frac": 3.971618860038926e-06,
+  "energy_next_state_percent": 0.11992718469444608,
+  "refined": {
+   "box_L": 9.0,
+   "grid_n": 240,
+   "energy": 3.1903710976933994,
+   "N": 7,
+   "residual": 8.477699374881045e-06,
+   "converged": true,
+   "energy_change_percent": -1.953898899342832e-05
+  }
+ },
+ "b100_g1_o0.85_L6_n128": {
+  "energy": 2.9556800012691737,
+  "N": 8,
+  "centers": [
+   [
+    0.234,
+    -2.297,
+    1
+   ],
+   [
+    -1.641,
+    -1.641,
+    1
+   ],
+   [
+    1.922,
+    -1.172,
+    1
+   ],
+   [
+    0.047,
+    -0.047,
+    1
+   ],
+   [
+    -2.297,
+    0.234,
+    1
+   ],
+   [
+    2.109,
+    0.797,
+    1
+   ],
+   [
+    -1.172,
+    1.922,
+    1
+   ],
+   [
+    0.703,
+    2.109,
+    1
+   ]
+  ],
+  "psi_file": "refwork2\\b100_g1_o0.85_L6_n128.npy",
+  "beta": 100.0,
+  "omega": 0.85,
+  "gamma_y": 1.0,
+  "lambda4": 0.0,
+  "quartic_coef": 1.0,
+  "box_L": 6.0,
+  "grid_n": 128,
+  "method": "Fourier pseudospectral, preconditioned nonlinear CG, multi-start",
+  "residual_tolerance": 1e-05,
+  "accepted_residual": 1.1e-05,
+  "same_state_rel_energy": 0.0002,
+  "starts": 60,
+  "unconverged_starts": 0,
+  "start_success_rate": 0.35,
+  "mixed_start_found_it": true,
+  "seconds_per_start": 21.519803524017334,
+  "edge_density_frac": 1.3500971182106067e-05,
+  "energy_next_state_percent": 0.11330902882229488,
+  "refined": {
+   "box_L": 9.0,
+   "grid_n": 240,
+   "energy": 2.955678480714364,
+   "N": 8,
+   "residual": 9.243767675026821e-06,
+   "converged": true,
+   "energy_change_percent": -5.144517705168994e-05
+  }
+ }
+}
