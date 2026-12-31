@@ -305,6 +305,7 @@ def run_config(a, method, n_est, r_est, device, psi_ref):
         'soft_weight': a.soft_weight,
         'soft_eps': a.soft_eps,
         'seed': a.seed,
+        'init_seed': a.init_seed,
         'reference_sha256': hashlib.sha256(psi_ref.tobytes()).hexdigest(),
         'inverse_code_sha256': file_sha256(__file__),
         'suite_code_sha256': file_sha256(suite.__file__),
@@ -371,8 +372,12 @@ def main():
     p.add_argument('--soft-weight', type=float, default=0.5)
     p.add_argument('--soft-eps', type=float, default=1e-5)
     p.add_argument('--seed', type=int, default=161)
+    p.add_argument('--init-seed', type=int, default=None,
+                   help='model initialization seed (defaults to --seed; observation noise stays fixed)')
     p.add_argument('--out-dir', default=os.path.join(HERE, 'outputs', 'q1_inverse'))
     a = p.parse_args()
+    if a.init_seed is None:
+        a.init_seed = a.seed
 
     suite.BETA = a.beta
     suite.GAMMA_Y = a.gamma_y
@@ -420,8 +425,8 @@ def main():
             print(f'already done: {out_json}', flush=True)
             continue
         print(f'\n[{name}] on {device}', flush=True)
-        torch.manual_seed(a.seed)
-        np.random.seed(a.seed)
+        torch.manual_seed(a.init_seed)
+        np.random.seed(a.init_seed)
 
         if method == 'vortex':
             model = suite.VortexNet(n_est, init_radius=0.65 * r_est, spread=True).to(device)
@@ -434,7 +439,8 @@ def main():
         res, psi_p = score_inverse(
             model, psi_ref, a.omega, a.beta, om_hat, beta_hat, device, n=a.ref_n
         )
-        res.update({'method': method, 'seed': a.seed, 'noise_level': a.noise_level,
+        res.update({'method': method, 'seed': a.seed, 'init_seed': a.init_seed,
+                    'noise_level': a.noise_level,
                     'n_est': n_est, 'r_est': r_est, 'clip_noise': a.clip_noise,
                     'config': config, 'seconds': float(secs), 'final_data_loss': d_loss,
                     'final_pde_loss': p_loss})
