@@ -437,7 +437,7 @@ def run(method, omega, seed, n_vortex, a, device, out, steps=None, label=None):
 
 
 def refine(best, omega, seed, a, device, scan_seconds, scan_steps):
-    """Cheap scan: continue training only the winning N."""
+    """Continue training one candidate N from the cheap scan."""
     a2 = argparse.Namespace(**vars(a))
     a2.steps, a2.rescue = a.refine_steps, False
     name = f"vortexcheap_om{omega:.2f}_seed{seed}_N{best['N']}_st{scan_steps}+{a.refine_steps}" + tags(a)
@@ -482,8 +482,14 @@ def auto_scan(omega, seed, a, device):
         best = r['energy'] if best is None else min(best, r['energy'])
         n += 1
     if cheap and tries:
-        win = min(tries, key=lambda t: t['energy'])
-        return [refine(win, omega, seed, a, device, sum(t['seconds'] for t in tries), a.scan_steps)]
+        finalists = sorted(tries, key=lambda t: t['energy'])[:2]
+        scan_seconds = sum(t['seconds'] for t in tries)
+        refined = [
+            refine(candidate, omega, seed, a, device,
+                   scan_seconds if i == 0 else 0.0, a.scan_steps)
+            for i, candidate in enumerate(finalists)
+        ]
+        return refined
     return tries
 
 
@@ -521,7 +527,7 @@ def main():
     p.add_argument('--polish-steps', type=int, default=0, help='optional L-BFGS polish steps after Adam')
     p.add_argument('--polish-nx', type=int, default=0, help='grid size for L-BFGS polish (0 = same as --nx)')
     p.add_argument('--polish-f64', action='store_true', help='promote model to float64 during L-BFGS polish')
-    p.add_argument('--scan-steps', type=int, default=0, help='cheap scan: steps per N (then refine the winner)')
+    p.add_argument('--scan-steps', type=int, default=0, help='cheap scan: steps per N (then refine the top two)')
     p.add_argument('--refine-steps', type=int, default=3000)
     p.add_argument('--start-dir', default=os.path.join(HERE, 'outputs', 'stage0'))
     p.add_argument('--out-dir', default=os.path.join(HERE, 'outputs', 'ansatz'))
