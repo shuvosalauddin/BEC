@@ -5,7 +5,6 @@ Usage:
     python run_q1.py --dry                   # print all commands without running
     python run_q1.py --only part_a           # run only Part A fixes & compute-matched eval
     python run_q1.py --only parametric       # run only Option 1 (amortized Omega sweep)
-    python run_q1.py --only inverse          # run only Option 2 (density-only inverse)
     python run_q1.py --only hybrid           # run only Option 3 (hard regime + CG polish)
     python run_q1.py                         # run everything (skipping finished outputs)
 """
@@ -39,7 +38,7 @@ def build_tasks(a):
     # invocations still resume from this directory, while analysis won't mix runs.
     out = os.path.join('outputs', 'q1_smoke_v2' if a.smoke else 'q1_v2')
     tasks = []
-    want = set(a.only) if a.only else {'part_a', 'parametric', 'inverse', 'hybrid'}
+    want = set(a.only) if a.only else {'part_a', 'parametric', 'hybrid'}
 
     # ------------------------------------------------------------------ PART A
     if 'part_a' in want:
@@ -142,17 +141,6 @@ def build_tasks(a):
                           '--nx', 48 if a.smoke else 64, '--eval-omegas', *map(str, eval_oms),
                           '--use-vra', '--out-dir', f'{out}_parametric'])
 
-    # ------------------------------------------------------------ OPTION 2: INVERSE
-    if 'inverse' in want:
-        seeds_i = [161] if a.smoke else rng(161, 165)
-        steps_i = 41 if a.smoke else 3001
-        oms_i = [0.80] if a.smoke else [0.80, 0.90]
-        for om in oms_i:
-            for s in seeds_i:
-                tasks.append([PY, 'inverse_vortex.py', '--omega', om, '--seed', s,
-                              '--steps', steps_i, '--noise-level', 0.03,
-                              '--soft-eps', 1e-5, '--out-dir', f'{out}_inverse'])
-
     # ------------------------------------------------------------ OPTION 3: HYBRID / HARD
     if 'hybrid' in want:
         seeds_h = [161] if a.smoke else rng(161, 163)
@@ -177,7 +165,7 @@ def main():
     p.add_argument('--smoke', action='store_true', help='fast sanity run of all pipelines')
     p.add_argument('--dry', action='store_true', help='print commands only')
     p.add_argument('--hours', type=float, default=12.0)
-    p.add_argument('--only', nargs='+', choices=['part_a', 'parametric', 'inverse', 'hybrid'])
+    p.add_argument('--only', nargs='+', choices=['part_a', 'parametric', 'hybrid'])
     a = p.parse_args()
 
     os.makedirs('logs', exist_ok=True)

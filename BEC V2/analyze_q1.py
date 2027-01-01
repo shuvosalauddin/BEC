@@ -4,8 +4,7 @@ Includes:
   1. Part A: fixed Kong baseline, calibrated softvra, float64 L-BFGS polish at beta=200,
              strong-anisotropy ellipticity test, and empirical compute-matched best-of-k VRA.
   2. Option 1: Amortized parametric solver across unseen Omega values.
-  3. Option 2: Inverse density-only recovery of phase, chirality, and (Omega, beta).
-  4. Option 3: Hard-regime hybrid VortexNet -> Preconditioned CG polish.
+  3. Option 3: Hard-regime hybrid VortexNet -> Preconditioned CG polish.
 """
 import glob
 import json
@@ -79,7 +78,16 @@ def best_ansatz(rows):
     """Pick the refined cheap-scan result per seed, or lowest-energy N for full scans."""
     cheap = [r for r in rows if r.get('method') == 'vortexcheap']
     if cheap:
-        return cheap
+        groups = defaultdict(list)
+        for r in cheap:
+            key = (r.get('beta', 100), r.get('gamma_y', 1.0), r['omega'], r['seed'],
+                   r.get('scan_steps'), r.get('steps'), r.get('box_L'), r.get('score_n'))
+            groups[key].append(r)
+        return [
+            min(group, key=lambda r: r['energy']) |
+            {'total_seconds': sum(r.get('seconds', 0.0) for r in group)}
+            for group in groups.values()
+        ]
     groups = defaultdict(list)
     for r in rows:
         if r.get('method') == 'vortex':
@@ -196,23 +204,6 @@ for m, rows in by_m.items():
         f'train {np.mean([r["train_seconds"] for r in rows]):.0f} s  '
         f'eval/Omega {np.mean([e["eval_seconds"] for e in all_eval])*1000:.1f} ms')
 
-# ---------------------------------------------------------------- OPTION 2: INVERSE
-say('\n' + '=' * 78)
-say('OPTION 2: INVERSE PHASE & PARAMETER RECOVERY FROM NOISY |psi|^2')
-say('=' * 78)
-inv_rows = load_json('inverse')
-by_inv = defaultdict(list)
-for r in inv_rows:
-    by_inv[(r['omega_true'], r['method'])].append(r)
-for (om, m), rows in sorted(by_inv.items()):
-    n_ok = sum(r['n_vortices'] == r['ref_N'] for r in rows)
-    conj_vals = [r.get('psi_rel_l2_conj', r['psi_rel_l2']) for r in rows]
-    say(f'  Omega={om:.2f} {m:10s}: count {n_ok}/{len(rows)}  '
-        f'median psi_L2={np.median([r["psi_rel_l2"] for r in rows]):.3f} '
-        f'(conj={np.median(conj_vals):.3f}, orth=1.414)  '
-        f'omega_err={np.median([r["omega_abs_err"] for r in rows]):.3f}  '
-        f'beta_rel_err={100*np.median([r["beta_rel_err"] for r in rows]):.1f}%')
-
 # ---------------------------------------------------------------- OPTION 3: HYBRID
 say('\n' + '=' * 78)
 say('OPTION 3: HARD REGIMES + HYBRID VortexNet -> CG POLISH')
@@ -229,7 +220,7 @@ for r in hyb_rows:
         f"({r['hybrid_cg_iters']} CG iters, polish {r['hybrid_polish_seconds']:.1f}s, total {tot_s})")
 
 # ---------------------------------------------------------------- PLOT
-fig, axes = plt.subplots(1, 3, figsize=(13, 4))
+fig, axes = plt.subplots(1, 2, figsize=(9, 4))
 # Panel 1: Parametric sweep gaps
 ax = axes[0]
 for m, rows in by_m.items():
@@ -246,17 +237,8 @@ ax.set_ylabel('Median energy gap (%)')
 if by_m:
     ax.legend(fontsize=8)
 
-# Panel 2: Inverse psi L2 error
+# Panel 2: Hybrid CG iteration reduction
 ax = axes[1]
-methods_inv = sorted({r['method'] for r in inv_rows})
-if methods_inv:
-    vals = [np.median([r['psi_rel_l2'] for r in inv_rows if r['method'] == m]) for m in methods_inv]
-    ax.bar(methods_inv, vals)
-ax.set_title('Option 2: Inverse Wavefunction Error')
-ax.set_ylabel('Median relative L2(psi)')
-
-# Panel 3: Hybrid CG iteration reduction
-ax = axes[2]
 if hyb_rows:
     ax.bar(['Random CG', 'Hybrid polish'],
            [np.mean([r['cg_mean_iters'] for r in hyb_rows]),

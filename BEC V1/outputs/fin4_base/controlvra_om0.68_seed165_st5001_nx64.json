@@ -1,1 +1,0 @@
-{"method": "controlvra", "omega": 0.68, "seed": 165, "N": null, "energy": 3.5809098894048716, "gap_percent": 0.0013791498544937512, "n_vortices": 3, "centers": [[-0.141, -1.359, 1], [1.266, 0.516, 1], [-1.078, 0.797, 1]], "seconds": 159.42002606391907, "steps": 5001, "beta": 100.0, "gamma_y": 1.0, "pt": "outputs\\fin4_base\\controlvra_om0.68_seed165_st5001_nx64.pt"}

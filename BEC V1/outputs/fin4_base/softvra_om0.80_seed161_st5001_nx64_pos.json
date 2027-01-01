@@ -1,1 +1,0 @@
-{"method": "softvra", "omega": 0.8, "seed": 161, "N": null, "energy": 4.587708255624773, "gap_percent": 43.79854934376875, "n_vortices": 1, "centers": [[-0.609, 1.641, 1], [-0.984, 2.109, 1], [-1.172, 2.484, -1]], "seconds": 1835.08695602417, "steps": 5001, "beta": 100.0, "gamma_y": 1.0, "pt": "outputs\\fin4_base\\softvra_om0.80_seed161_st5001_nx64_pos.pt"}

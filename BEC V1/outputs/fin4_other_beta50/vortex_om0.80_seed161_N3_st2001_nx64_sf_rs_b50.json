@@ -1,1 +1,0 @@
-{"method": "vortex", "omega": 0.8, "seed": 161, "N": 3, "energy": 2.49850087314966, "gap_percent": 0.10898871392662819, "n_vortices": 3, "centers": [[0.797, -0.984, 1], [-1.266, -0.141, 1], [0.516, 1.172, 1]], "seconds": 247.21168899536133, "steps": 2001, "beta": 50.0, "gamma_y": 1.0, "pt": "outputs\\fin4_other_beta50\\vortex_om0.80_seed161_N3_st2001_nx64_sf_rs_b50.pt"}

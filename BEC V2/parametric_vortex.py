@@ -44,8 +44,7 @@ Notation used here:
 * ``n_vortices``: sum of signed winding charges on grid plaquettes inside the cloud.
 * ``energy gap``: 100 * (model energy - reference energy) / reference energy.
 
-For the complete physics and glossary, including derivations and implementation
-mapping, see ``BEC_V2_THEORY.md`` in this directory.
+For the overview, equations, and usage guide, see ``../README.md``.
 """
 import os
 os.environ.setdefault("KMP_DUPLICATE_LIB_OK", "TRUE")
