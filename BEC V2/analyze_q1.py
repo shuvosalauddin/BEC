@@ -6,11 +6,11 @@ Includes:
   2. Option 1: Amortized parametric solver across unseen Omega values.
   3. Option 3: Hard-regime hybrid VortexNet -> Preconditioned CG polish.
 """
+import argparse
 import glob
 import json
 import os
-import sys
-from collections import defaultdict
+from collections import Counter, defaultdict
 
 import matplotlib
 matplotlib.use("Agg")
@@ -19,8 +19,15 @@ import numpy as np
 from scipy.stats import beta as beta_dist
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PREFIX = 'q1_smoke_v2' if '--smoke' in sys.argv else 'q1_v2'
-REPORT_TAG = 'smoke_v2' if '--smoke' in sys.argv else 'v2'
+parser = argparse.ArgumentParser(description='Analyze Q1 experiment outputs.')
+parser.add_argument('--smoke', action='store_true', help='Analyze the smoke-test outputs.')
+parser.add_argument('--ansatz-dir', help='Override the ansatz output folder.')
+parser.add_argument('--vra-dir', help='Override the VRA output folder.')
+parser.add_argument('--stage0-dir', help='Folder containing VRA pretraining result JSON files.')
+parser.add_argument('--report-tag', help='Suffix for generated report and plot files.')
+args = parser.parse_args()
+PREFIX = 'q1_smoke_v2' if args.smoke else 'q1_v2'
+REPORT_TAG = args.report_tag or ('smoke_v2' if args.smoke else 'v2')
 REFS = json.load(open(os.path.join(HERE, 'refs.json'))) if os.path.exists(os.path.join(HERE, 'refs.json')) else {}
 OUT = []
 
@@ -31,9 +38,10 @@ def say(*args):
     OUT.append(line)
 
 
-def load_json(sub):
+def load_json(sub, directory=None):
     rows = []
-    for f in glob.glob(os.path.join(HERE, 'outputs', f'{PREFIX}_{sub}', '**', '*.json'), recursive=True):
+    search_dir = os.path.abspath(directory) if directory else os.path.join(HERE, 'outputs', f'{PREFIX}_{sub}')
+    for f in glob.glob(os.path.join(search_dir, '**', '*.json'), recursive=True):
         try:
             r = json.load(open(f))
             r['_file'] = os.path.basename(f)
@@ -100,10 +108,16 @@ def best_ansatz(rows):
 say('=' * 78)
 say('PART A: FIXED BASELINES, COMPUTE-MATCHED VRA, AND PRECISION')
 say('=' * 78)
-ans = best_ansatz(load_json('ansatz'))
-vra = load_json('vra')
+ans = best_ansatz(load_json('ansatz', args.ansatz_dir))
+vra = load_json('vra', args.vra_dir)
+if args.ansatz_dir and not ans:
+    raise SystemExit(f'No valid ansatz results found under {os.path.abspath(args.ansatz_dir)}')
+if args.vra_dir and not vra:
+    raise SystemExit(f'No valid VRA results found under {os.path.abspath(args.vra_dir)}')
 soft = load_json('soft')
 kong = load_json('kong')
+
+stage0_dir = os.path.abspath(args.stage0_dir) if args.stage0_dir else os.path.join(HERE, 'outputs', 'stage0')
 
 for om in sorted({r['omega'] for r in ans + vra + soft + kong}):
     say(f'\nOmega = {om:.2f}:')
@@ -116,6 +130,10 @@ for om in sorted({r['omega'] for r in ans + vra + soft + kong}):
         k = sum(is_ok(r) for r in rows)
         t_mean = np.mean([r.get('total_seconds', r['seconds']) for r in rows])
         say(f'  {label:38s} {frac(k, len(rows)):32s} mean time {t_mean:6.1f} s')
+        counts = ', '.join(f'{n}:{count}' for n, count in sorted(Counter(r['n_vortices'] for r in rows).items()))
+        gaps = [100 * (r['energy'] - ref_of(r)['energy']) / ref_of(r)['energy']
+                for r in rows if ref_of(r)]
+        say(f'    vortex counts N={counts}; median gap {np.median(gaps):.4f}%')
 
     # Compute-matched multi-start VRA: show both shared-pretrain and full-pipeline budgets
     a_rows = [r for r in ans if r['omega'] == om]
@@ -132,27 +150,45 @@ for om in sorted({r['omega'] for r in ans + vra + soft + kong}):
         say(f'  {"VRA (shared pretrain, k=" + str(k_shared) + ")":38s} est {100*p_shared:4.0f}% ({b_str:10s})      '
             f'budget ~{k_shared * t_vra:6.1f} s')
         # 2) Independent full pipeline (use measured pretrain seconds when logged in stage0 JSONs)
-        pre_secs = []
+        full_rows = []
         for s_row in v_rows:
             s_id = s_row['seed']
-            p0 = os.path.join(HERE, 'outputs', 'stage0', f'result_om0.000_vra0_seed{s_id}_nx64_st5001_pre.json')
-            p5 = os.path.join(HERE, 'outputs', 'stage0', f'result_om0.500_vra1_seed{s_id}_nx64_st5001_pre.json')
+            p0 = os.path.join(stage0_dir, f'result_om0.000_vra0_seed{s_id}_nx64_st5001_pre.json')
+            p5 = os.path.join(stage0_dir, f'result_om0.500_vra1_seed{s_id}_nx64_st5001_pre.json')
             if os.path.exists(p0) and os.path.exists(p5):
                 t0_s = json.load(open(p0)).get('seconds')
                 t5_s = json.load(open(p5)).get('seconds')
                 if t0_s is not None and t5_s is not None:
-                    pre_secs.append(float(t0_s) + float(t5_s))
-        if pre_secs:
-            t_pre = float(np.mean(pre_secs))
+                    full_rows.append(s_row | {'total_seconds': float(t0_s) + float(t5_s) + s_row['seconds']})
+        if full_rows:
+            t_full = float(np.mean([r['total_seconds'] for r in full_rows]))
             pre_tag = "measured"
         else:
-            t_pre = 2.0 * t_vra
+            t_full = 3.0 * t_vra
             pre_tag = "est."
-        t_full = t_pre + t_vra
         k_full = max(1, int(round(t_ans / max(t_full, 1e-3))))
         p_full = 1.0 - (1.0 - p_single) ** k_full
-        say(f'  {"VRA (incl. 2x pretrain, k=" + str(k_full) + ")":38s} est {100*p_full:4.0f}% (p={p_single:.2f}, {pre_tag:8s}) '
+        blocks = [full_rows[i:i + k_full] for i in range(0, len(full_rows) - k_full + 1, k_full)]
+        block_passes = sum(is_ok(min(block, key=lambda x: x['energy'])) for block in blocks)
+        block_text = f'blocks {block_passes}/{len(blocks)}' if blocks else 'blocks 0/0'
+        say(f'  {"VRA (full pipeline, k=" + str(k_full) + ")":38s} est {100*p_full:4.0f}% '
+            f'({block_text}, p={p_single:.2f}, {pre_tag}) '
             f'budget ~{k_full * t_full:6.1f} s')
+
+    rf = REFS.get(f'b100_g1_o{om:.2f}')
+    if rf and rf.get('starts'):
+        refined = rf.get('refined', {})
+        residual = refined.get('residual', rf.get('accepted_residual'))
+        say(f'  Reference: E={rf["energy"]:.9f}, N={rf["N"]}, {rf["starts"]} starts, '
+            f'success rate {100 * rf.get("start_success_rate", 0):.1f}%, '
+            f'refined L={refined.get("box_L", rf.get("box_L")):g}, '
+            f'n={refined.get("grid_n", rf.get("grid_n"))}, residual={residual:.2e}')
+        say(f'  Success criterion: correct N and gap <= {gap_threshold(rf):.4f}% '
+            f'(half the next-state gap of {rf.get("energy_next_state_percent", float("nan")):.4f}%).')
+        say('  Caveat: this is the best-found multi-start reference, not a proof of the global minimum; '
+            'validate with additional independent classical starts before making a global-ground-state claim.')
+    say('  Interpretation: observed seed/block rates are finite-sample results; zero observed successes '
+        'does not establish a zero underlying success probability.')
 
 softtune = load_json('softtune')
 if softtune:
@@ -220,35 +256,38 @@ for r in hyb_rows:
         f"({r['hybrid_cg_iters']} CG iters, polish {r['hybrid_polish_seconds']:.1f}s, total {tot_s})")
 
 # ---------------------------------------------------------------- PLOT
-fig, axes = plt.subplots(1, 2, figsize=(9, 4))
-# Panel 1: Parametric sweep gaps
-ax = axes[0]
-for m, rows in by_m.items():
-    by_om = defaultdict(list)
-    for r in rows:
-        for e in r['eval']:
-            by_om[e['omega']].append(e['gap_percent'])
-    oms = sorted(by_om)
-    ax.plot(oms, [np.median(by_om[o]) for o in oms], 'o-', label=m)
-ax.axhline(0.1, color='gray', ls='--', lw=1)
-ax.set_title('Option 1: Parametric Omega Sweep')
-ax.set_xlabel('Omega')
-ax.set_ylabel('Median energy gap (%)')
-if by_m:
-    ax.legend(fontsize=8)
-
-# Panel 2: Hybrid CG iteration reduction
-ax = axes[1]
-if hyb_rows:
-    ax.bar(['Random CG', 'Hybrid polish'],
-           [np.mean([r['cg_mean_iters'] for r in hyb_rows]),
-            np.mean([r['hybrid_cg_iters'] for r in hyb_rows])])
-ax.set_title('Option 3: CG Iterations to Converge')
-ax.set_ylabel('Mean CG iterations')
-
-fig.tight_layout()
 report_path = os.path.join(HERE, f'q1_report_{REPORT_TAG}.txt')
-summary_path = os.path.join(HERE, f'q1_summary_{REPORT_TAG}.png')
-fig.savefig(summary_path, dpi=150)
 open(report_path, 'w', encoding='utf-8').write('\n'.join(OUT))
-print(f'\nSaved {os.path.basename(report_path)} and {os.path.basename(summary_path)}')
+if by_m or hyb_rows:
+    fig, axes = plt.subplots(1, 2, figsize=(9, 4))
+    # Panel 1: Parametric sweep gaps
+    ax = axes[0]
+    for m, rows in by_m.items():
+        by_om = defaultdict(list)
+        for r in rows:
+            for e in r['eval']:
+                by_om[e['omega']].append(e['gap_percent'])
+        oms = sorted(by_om)
+        ax.plot(oms, [np.median(by_om[o]) for o in oms], 'o-', label=m)
+    ax.axhline(0.1, color='gray', ls='--', lw=1)
+    ax.set_title('Option 1: Parametric Omega Sweep')
+    ax.set_xlabel('Omega')
+    ax.set_ylabel('Median energy gap (%)')
+    if by_m:
+        ax.legend(fontsize=8)
+
+    # Panel 2: Hybrid CG iteration reduction
+    ax = axes[1]
+    if hyb_rows:
+        ax.bar(['Random CG', 'Hybrid polish'],
+               [np.mean([r['cg_mean_iters'] for r in hyb_rows]),
+                np.mean([r['hybrid_cg_iters'] for r in hyb_rows])])
+    ax.set_title('Option 3: CG Iterations to Converge')
+    ax.set_ylabel('Mean CG iterations')
+
+    fig.tight_layout()
+    summary_path = os.path.join(HERE, f'q1_summary_{REPORT_TAG}.png')
+    fig.savefig(summary_path, dpi=150)
+    print(f'\nSaved {os.path.basename(report_path)} and {os.path.basename(summary_path)}')
+else:
+    print(f'\nSaved {os.path.basename(report_path)}; no plot data was available.')
